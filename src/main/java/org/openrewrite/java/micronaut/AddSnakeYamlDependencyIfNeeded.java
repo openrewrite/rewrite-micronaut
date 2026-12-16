@@ -56,7 +56,7 @@ public class AddSnakeYamlDependencyIfNeeded extends ScanningRecipe<AddSnakeYamlD
                     if (tree != new FindYamlConfig().getVisitor().visit(tree, ctx)) {
                         acc.yamlConfigs.add(path);
                     }
-                    TreeVisitor<?, ExecutionContext> addDependencyScanner = addDependencyRecipe.getScanner(acc.getAddDependencyAccumulator());
+                    TreeVisitor<?, ExecutionContext> addDependencyScanner = addDependencyRecipe.getScanner(acc.addDependencyAccumulator);
                     if (addDependencyScanner.isAcceptable((SourceFile) tree, ctx)) {
                         addDependencyScanner.visit(tree, ctx);
                     }
@@ -90,7 +90,7 @@ public class AddSnakeYamlDependencyIfNeeded extends ScanningRecipe<AddSnakeYamlD
                 }
                 return tree;
             }
-        }, addDependencyRecipe().getVisitor(acc.getAddDependencyAccumulator()));
+        }, addDependencyRecipe().getVisitor(acc.addDependencyAccumulator));
     }
 
     private static AddDependency addDependencyRecipe() {

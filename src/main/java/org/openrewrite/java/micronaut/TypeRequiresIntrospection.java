@@ -68,7 +68,7 @@ public class TypeRequiresIntrospection extends ScanningRecipe<TypeRequiresIntros
                     J.CompilationUnit cu = (J.CompilationUnit) tree;
                     for (J.ClassDeclaration classDeclaration : cu.getClasses()) {
                         if (parentRequiresIntrospection(classDeclaration.getType())) {
-                            findParamsAndReturnTypes.visit(classDeclaration, acc.getIntrospectableTypes());
+                            findParamsAndReturnTypes.visit(classDeclaration, acc.introspectableTypes);
                         }
                     }
                 }
@@ -79,7 +79,7 @@ public class TypeRequiresIntrospection extends ScanningRecipe<TypeRequiresIntros
 
     @Override
     public TreeVisitor<?, ExecutionContext> getVisitor(Accumulator acc) {
-        return new AddIntrospectionAnnotationVisitor(acc.getIntrospectableTypes());
+        return new AddIntrospectionAnnotationVisitor(acc.introspectableTypes);
     }
 
     private static final class FindParamsAndReturnTypes extends JavaIsoVisitor<Set<JavaType.FullyQualified>> {

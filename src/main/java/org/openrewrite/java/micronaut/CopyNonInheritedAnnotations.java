@@ -122,7 +122,7 @@ public class CopyNonInheritedAnnotations extends ScanningRecipe<CopyNonInherited
                     for (J.Annotation annotation : cd.getLeadingAnnotations()) {
                         JavaType.FullyQualified annoFq = TypeUtils.asFullyQualified(annotation.getType());
                         if (annoFq != null && NON_INHERITED_ANNOTATION_TYPES.stream().anyMatch(fqn -> fqn.equals(annoFq.getFullyQualifiedName()))) {
-                            acc.getParentAnnotationsByType().computeIfAbsent(classFqn, v -> new ArrayList<>())
+                            acc.parentAnnotationsByType.computeIfAbsent(classFqn, v -> new ArrayList<>())
                                     .add(ParentAnnotation.of(annotation, annoFq.getFullyQualifiedName(), getCursor()));
                         }
                     }
@@ -134,11 +134,11 @@ public class CopyNonInheritedAnnotations extends ScanningRecipe<CopyNonInherited
 
     @Override
     public TreeVisitor<?, ExecutionContext> getVisitor(Accumulator acc) {
-        if (acc.getParentAnnotationsByType().isEmpty()) {
+        if (acc.parentAnnotationsByType.isEmpty()) {
             return TreeVisitor.noop();
         }
 
-        return new CopyAnnoVisitor(acc.getParentAnnotationsByType());
+        return new CopyAnnoVisitor(acc.parentAnnotationsByType);
     }
 
     @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
