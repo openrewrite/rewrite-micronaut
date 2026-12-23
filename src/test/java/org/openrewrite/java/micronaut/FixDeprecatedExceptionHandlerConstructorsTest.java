@@ -45,22 +45,22 @@ class FixDeprecatedExceptionHandlerConstructorsTest implements RewriteTest {
           java(
             """
               package abc;
-              
+
               import io.micronaut.validation.exceptions.ConstraintExceptionHandler;
-              
+
               public class ApiClientValidationExceptionHandler extends ConstraintExceptionHandler {
                   private void someMethod(){}
               }
               """,
             """
               package abc;
-              
+
               import io.micronaut.http.server.exceptions.response.ErrorResponseProcessor;
               import io.micronaut.validation.exceptions.ConstraintExceptionHandler;
               import jakarta.inject.Inject;
-              
+
               public class ApiClientValidationExceptionHandler extends ConstraintExceptionHandler {
-              
+
                   @Inject
                   public ApiClientValidationExceptionHandler(ErrorResponseProcessor errorResponseProcessor) {
                       super(errorResponseProcessor);
@@ -78,24 +78,24 @@ class FixDeprecatedExceptionHandlerConstructorsTest implements RewriteTest {
           java(
             """
               package abc;
-              
+
               import io.micronaut.validation.exceptions.ConstraintExceptionHandler;
-              
+
               public class ApiClientValidationExceptionHandler extends ConstraintExceptionHandler {
-              
+
                   public ApiClientValidationExceptionHandler() {
                   }
               }
               """,
             """
               package abc;
-              
+
               import io.micronaut.http.server.exceptions.response.ErrorResponseProcessor;
               import io.micronaut.validation.exceptions.ConstraintExceptionHandler;
               import jakarta.inject.Inject;
-              
+
               public class ApiClientValidationExceptionHandler extends ConstraintExceptionHandler {
-              
+
                   @Inject
                   public ApiClientValidationExceptionHandler(ErrorResponseProcessor errorResponseProcessor) {
                       super(errorResponseProcessor);
@@ -111,11 +111,11 @@ class FixDeprecatedExceptionHandlerConstructorsTest implements RewriteTest {
         rewriteRun(java(
             """
               package abc;
-              
+
               import io.micronaut.http.server.exceptions.ConversionErrorHandler;
-              
+
               public class ApiClientValidationExceptionHandler extends ConversionErrorHandler {
-              
+
                   public ApiClientValidationExceptionHandler() {
                       super();
                   }
@@ -123,13 +123,13 @@ class FixDeprecatedExceptionHandlerConstructorsTest implements RewriteTest {
               """,
             """
               package abc;
-              
+
               import io.micronaut.http.server.exceptions.ConversionErrorHandler;
               import io.micronaut.http.server.exceptions.response.ErrorResponseProcessor;
               import jakarta.inject.Inject;
-              
+
               public class ApiClientValidationExceptionHandler extends ConversionErrorHandler {
-              
+
                   @Inject
                   public ApiClientValidationExceptionHandler(ErrorResponseProcessor errorResponseProcessor) {
                       super(errorResponseProcessor);
@@ -148,10 +148,10 @@ class FixDeprecatedExceptionHandlerConstructorsTest implements RewriteTest {
               package abc;
               import io.micronaut.validation.exceptions.ConstraintExceptionHandler;
               import jakarta.inject.Inject;
-              
+
               public class ApiClientValidationExceptionHandler extends ConstraintExceptionHandler {
                   private final String conversionService;
-                  
+
                   @Inject
                   public ApiClientValidationExceptionHandler(String conversionService) {
                       this.conversionService = conversionService;
@@ -163,10 +163,10 @@ class FixDeprecatedExceptionHandlerConstructorsTest implements RewriteTest {
               import io.micronaut.http.server.exceptions.response.ErrorResponseProcessor;
               import io.micronaut.validation.exceptions.ConstraintExceptionHandler;
               import jakarta.inject.Inject;
-              
+
               public class ApiClientValidationExceptionHandler extends ConstraintExceptionHandler {
                   private final String conversionService;
-              
+
                   @Inject
                   public ApiClientValidationExceptionHandler(String conversionService, ErrorResponseProcessor errorResponseProcessor) {
                       super(errorResponseProcessor);

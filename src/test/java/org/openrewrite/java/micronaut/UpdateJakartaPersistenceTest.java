@@ -43,10 +43,10 @@ class UpdateJakartaPersistenceTest extends MicronautRewriteTest {
             import javax.persistence.Entity;
             import javax.persistence.Id;
             import javax.persistence.GeneratedValue;
-            
+
             @Entity
             public class Person {
-                
+
                 @Id
                 @GeneratedValue
                 private Long id;
@@ -58,10 +58,10 @@ class UpdateJakartaPersistenceTest extends MicronautRewriteTest {
             import jakarta.persistence.Entity;
             import jakarta.persistence.Id;
             import jakarta.persistence.GeneratedValue;
-            
+
             @Entity
             public class Person {
-                
+
                 @Id
                 @GeneratedValue
                 private Long id;
@@ -77,11 +77,11 @@ class UpdateJakartaPersistenceTest extends MicronautRewriteTest {
                             plugins {
                                 id("io.micronaut.application") version "3.7.9"
                             }
-                            
+
                             repositories {
                                 mavenCentral()
                             }
-                            
+
                             dependencies {
                                  annotationProcessor("io.micronaut.data:micronaut-data-processor")
                                  annotationProcessor("io.micronaut:micronaut-http-validation")

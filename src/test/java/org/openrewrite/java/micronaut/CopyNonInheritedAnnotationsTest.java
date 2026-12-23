@@ -53,22 +53,22 @@ class CopyNonInheritedAnnotationsTest implements RewriteTest {
             """
               package abc;
               import io.micronaut.runtime.context.scope.Refreshable;
-              
+
               @Refreshable
               public abstract class BaseController {
               }
-              
+
               public abstract class MiddleController extends BaseController {
               }
               """,
             """
               package abc;
               import io.micronaut.runtime.context.scope.Refreshable;
-              
+
               @Refreshable
               public abstract class BaseController {
               }
-              
+
               @Refreshable
               public abstract class MiddleController extends BaseController {
               }
@@ -79,9 +79,9 @@ class CopyNonInheritedAnnotationsTest implements RewriteTest {
               package abc;
               import io.micronaut.http.annotation.Controller;
               import io.micronaut.http.annotation.Get;
-              
+
               public class SuperClass {
-              
+
                   @Controller
                   public class MyController extends MiddleController {
                       @Get
@@ -96,9 +96,9 @@ class CopyNonInheritedAnnotationsTest implements RewriteTest {
               import io.micronaut.http.annotation.Controller;
               import io.micronaut.http.annotation.Get;
               import io.micronaut.runtime.context.scope.Refreshable;
-              
+
               public class SuperClass {
-              
+
                   @Controller
                   @Refreshable
                   public class MyController extends MiddleController {
@@ -122,7 +122,7 @@ class CopyNonInheritedAnnotationsTest implements RewriteTest {
               package abc;
               import io.micronaut.core.version.annotation.Version;
               import io.micronaut.runtime.context.scope.Refreshable;
-              
+
               @Refreshable
               @Version("0.1")
               public interface BaseController {
@@ -134,7 +134,7 @@ class CopyNonInheritedAnnotationsTest implements RewriteTest {
               package abc;
               import io.micronaut.http.annotation.Controller;
               import io.micronaut.http.annotation.Get;
-              
+
               @Controller
               public class MyController implements BaseController {
                   @Get
@@ -149,7 +149,7 @@ class CopyNonInheritedAnnotationsTest implements RewriteTest {
               import io.micronaut.http.annotation.Controller;
               import io.micronaut.http.annotation.Get;
               import io.micronaut.runtime.context.scope.Refreshable;
-              
+
               @Controller
               @Refreshable
               @Version("0.1")
@@ -179,9 +179,9 @@ class CopyNonInheritedAnnotationsTest implements RewriteTest {
           java(
             """
               package abc;
-              
+
               import io.micronaut.runtime.context.scope.Refreshable;
-              
+
               @Refreshable
               public class BaseThing implements Thing<String> {
                   @Override
@@ -194,15 +194,15 @@ class CopyNonInheritedAnnotationsTest implements RewriteTest {
           java(
             """
               package abc;
-              
+
               public class MyController extends BaseThing {
               }
               """,
             """
               package abc;
-              
+
               import io.micronaut.runtime.context.scope.Refreshable;
-              
+
               @Refreshable
               public class MyController extends BaseThing {
               }
@@ -219,7 +219,7 @@ class CopyNonInheritedAnnotationsTest implements RewriteTest {
             """
               package abc;
               import io.micronaut.runtime.context.scope.Refreshable;
-              
+
               @Refreshable
               public abstract class BaseController {
               }
@@ -230,7 +230,7 @@ class CopyNonInheritedAnnotationsTest implements RewriteTest {
               package abc;
               import io.micronaut.http.annotation.Controller;
               import io.micronaut.http.annotation.Get;
-              
+
               @Controller
               public class MyController extends BaseController {
                   @Get
@@ -244,7 +244,7 @@ class CopyNonInheritedAnnotationsTest implements RewriteTest {
               import io.micronaut.http.annotation.Controller;
               import io.micronaut.http.annotation.Get;
               import io.micronaut.runtime.context.scope.Refreshable;
-              
+
               @Controller
               @Refreshable
               public class MyController extends BaseController {
@@ -266,7 +266,7 @@ class CopyNonInheritedAnnotationsTest implements RewriteTest {
             """
               package abc;
               import io.micronaut.runtime.context.scope.Refreshable;
-              
+
               @Refreshable
               public abstract class BaseController {
               }
@@ -277,9 +277,9 @@ class CopyNonInheritedAnnotationsTest implements RewriteTest {
               package abc;
               import io.micronaut.http.annotation.Controller;
               import io.micronaut.http.annotation.Get;
-              
+
               public class SuperClass {
-              
+
                   @Controller
                   public class MyController extends BaseController {
                       @Get
@@ -294,9 +294,9 @@ class CopyNonInheritedAnnotationsTest implements RewriteTest {
               import io.micronaut.http.annotation.Controller;
               import io.micronaut.http.annotation.Get;
               import io.micronaut.runtime.context.scope.Refreshable;
-              
+
               public class SuperClass {
-              
+
                   @Controller
                   @Refreshable
                   public class MyController extends BaseController {
@@ -319,11 +319,11 @@ class CopyNonInheritedAnnotationsTest implements RewriteTest {
             """
               package abc;
               import io.micronaut.runtime.context.scope.Refreshable;
-              
+
               @Refreshable
               public abstract class BaseController {
               }
-              
+
               @Refreshable
               public interface BaseControllerInterface {
               }
@@ -334,7 +334,7 @@ class CopyNonInheritedAnnotationsTest implements RewriteTest {
               package abc;
               import io.micronaut.http.annotation.Controller;
               import io.micronaut.http.annotation.Get;
-              
+
               @Controller
               public class MyController extends BaseController implements BaseControllerInterface {
                   @Get
@@ -371,11 +371,11 @@ class CopyNonInheritedAnnotationsTest implements RewriteTest {
               package abc;
               import io.micronaut.core.version.annotation.Version;
               import io.micronaut.runtime.context.scope.Refreshable;
-              
+
               @Refreshable
               public abstract class BaseController {
               }
-              
+
               @Refreshable
               @Version("0.1")
               public interface BaseControllerInterface {
@@ -387,7 +387,7 @@ class CopyNonInheritedAnnotationsTest implements RewriteTest {
               package abc;
               import io.micronaut.http.annotation.Controller;
               import io.micronaut.http.annotation.Get;
-              
+
               @Controller
               public class MyController extends BaseController implements BaseControllerInterface {
                   @Get
@@ -426,7 +426,7 @@ class CopyNonInheritedAnnotationsTest implements RewriteTest {
               package abc;
               import io.micronaut.core.version.annotation.Version;
               import io.micronaut.runtime.context.scope.Refreshable;
-              
+
               @Refreshable
               @Version("0.1")
               public abstract class BaseController {
@@ -440,7 +440,7 @@ class CopyNonInheritedAnnotationsTest implements RewriteTest {
               import io.micronaut.http.annotation.Controller;
               import io.micronaut.http.annotation.Get;
               import io.micronaut.runtime.context.scope.Refreshable;
-              
+
               @Controller
               @Refreshable
               @Version("0.1")
@@ -464,7 +464,7 @@ class CopyNonInheritedAnnotationsTest implements RewriteTest {
             """
               package abc;
               import io.micronaut.core.version.annotation.Version;
-              
+
               public class BaseController {
                   @Version("1.0.0")
                   public void doSomething() {
@@ -485,7 +485,7 @@ class CopyNonInheritedAnnotationsTest implements RewriteTest {
             """
               package abc;
               import io.micronaut.core.version.annotation.Version;
-              
+
               public class MyController extends BaseController {
                   @Override
                   @Version("1.0.0")

@@ -46,10 +46,10 @@ class SubclassesReturnedFromFactoriesNotInjectableTest implements RewriteTest {
               import java.util.concurrent.ExecutorService;
               import javax.inject.Singleton;
               import io.micronaut.context.annotation.Factory;
-              
+
               @Factory
               public class ExecutorFactory {
-                  
+
                   @Singleton
                   public ExecutorService executorService() {
                       return ForkJoinPool.commonPool();
@@ -60,10 +60,10 @@ class SubclassesReturnedFromFactoriesNotInjectableTest implements RewriteTest {
               import java.util.concurrent.ForkJoinPool;
               import javax.inject.Singleton;
               import io.micronaut.context.annotation.Factory;
-              
+
               @Factory
               public class ExecutorFactory {
-              
+
                   @Singleton
                   public ForkJoinPool executorService() {
                       return ForkJoinPool.commonPool();
@@ -83,10 +83,10 @@ class SubclassesReturnedFromFactoriesNotInjectableTest implements RewriteTest {
               import java.util.concurrent.ExecutorService;
               import jakarta.inject.Singleton;
               import io.micronaut.context.annotation.Factory;
-              
+
               @Factory
               public class ExecutorFactory {
-              
+
                   @Singleton
                   public ExecutorService executorService() {
                       return ForkJoinPool.commonPool();
@@ -97,10 +97,10 @@ class SubclassesReturnedFromFactoriesNotInjectableTest implements RewriteTest {
               import java.util.concurrent.ForkJoinPool;
               import jakarta.inject.Singleton;
               import io.micronaut.context.annotation.Factory;
-              
+
               @Factory
               public class ExecutorFactory {
-              
+
                   @Singleton
                   public ForkJoinPool executorService() {
                       return ForkJoinPool.commonPool();
@@ -140,10 +140,10 @@ class SubclassesReturnedFromFactoriesNotInjectableTest implements RewriteTest {
               package abc;
               import jakarta.inject.Singleton;
               import io.micronaut.context.annotation.Factory;
-              
+
               @Factory
               public class ExecutorFactory {
-              
+
                   @Singleton
                   public MyInterface myInterface() {
                       try {
@@ -158,10 +158,10 @@ class SubclassesReturnedFromFactoriesNotInjectableTest implements RewriteTest {
               package abc;
               import jakarta.inject.Singleton;
               import io.micronaut.context.annotation.Factory;
-              
+
               @Factory
               public class ExecutorFactory {
-              
+
                   @Singleton
                   public MyThing myInterface() {
                       try {
@@ -201,15 +201,15 @@ class SubclassesReturnedFromFactoriesNotInjectableTest implements RewriteTest {
               package abc;
               import jakarta.inject.Singleton;
               import io.micronaut.context.annotation.Factory;
-              
+
               @Factory
               public class ExecutorFactory {
-              
+
                   @Singleton
                   public Qi<String> t() {
                       return new Kq<>("b");
                   }
-                  
+
                   @Singleton
                   public Qi s() {
                       return new Kq<String>("b");
@@ -230,15 +230,15 @@ class SubclassesReturnedFromFactoriesNotInjectableTest implements RewriteTest {
               package abc;
               import jakarta.inject.Singleton;
               import io.micronaut.context.annotation.Factory;
-              
+
               @Factory
               public class ExecutorFactory {
-              
+
                   @Singleton
                   public Kq<String> t() {
                       return new Kq<>("b");
                   }
-              
+
                   @Singleton
                   public Kq s() {
                       return new Kq<String>("b");
@@ -270,10 +270,10 @@ class SubclassesReturnedFromFactoriesNotInjectableTest implements RewriteTest {
                   import java.util.concurrent.ForkJoinPool;
                   import javax.inject.Singleton;
                   import io.micronaut.context.annotation.Factory;
-              
+
                   @Factory
                   public class ExecutorFactory {
-              
+
                       @Singleton
                       public ForkJoinPool executorService() {
                           return ForkJoinPool.commonPool();
@@ -293,9 +293,9 @@ class SubclassesReturnedFromFactoriesNotInjectableTest implements RewriteTest {
                   import java.util.concurrent.ForkJoinPool;
                   import javax.inject.Singleton;
                   import io.micronaut.context.annotation.Factory;
-              
+
                   public class ExecutorFactory {
-                  
+
                       @Singleton
                       public ExecutorService executorService() {
                           return ForkJoinPool.commonPool();
@@ -359,12 +359,12 @@ class SubclassesReturnedFromFactoriesNotInjectableTest implements RewriteTest {
                   import jakarta.inject.Inject;
                   import jakarta.inject.Singleton;
                   import io.micronaut.context.annotation.Factory;
-              
+
                   @Factory
                   public class ExecutorFactory {
                       @Inject
                       MyConfig myConfig;
-                  
+
                       @Singleton
                       public MyInterface myInterface() {
                           try {

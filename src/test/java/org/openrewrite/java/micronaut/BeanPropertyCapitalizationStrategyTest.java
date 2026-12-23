@@ -47,7 +47,7 @@ class BeanPropertyCapitalizationStrategyTest implements RewriteTest {
             import io.micronaut.core.beans.BeanIntrospection;
             import io.micronaut.core.beans.BeanProperty;
             import org.checkerframework.checker.units.qual.C;
-                
+
             class T {
                 void p() {
                     BeanIntrospection<C> introspection = BeanIntrospection.getIntrospection(C.class);
@@ -62,7 +62,7 @@ class BeanPropertyCapitalizationStrategyTest implements RewriteTest {
             import io.micronaut.core.beans.BeanIntrospection;
             import io.micronaut.core.beans.BeanProperty;
             import org.checkerframework.checker.units.qual.C;
-            
+
             class T {
                 void p() {
                     BeanIntrospection<C> introspection = BeanIntrospection.getIntrospection(C.class);

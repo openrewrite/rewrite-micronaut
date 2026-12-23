@@ -152,9 +152,9 @@ class ProviderImplementationsGenerateFactoriesTest implements RewriteTest {
             """
               package abc;
               import javax.inject.Provider;
-                            
+
               public class AProvider implements Provider<A> {
-                            
+
                   @Override
                   public A get() {
                       return new AImpl();
@@ -176,7 +176,7 @@ class ProviderImplementationsGenerateFactoriesTest implements RewriteTest {
 
               import javax.inject.Provider;
               import javax.inject.Singleton;
-                            
+
               @Factory
               public class AProvider implements Provider<A> {
 
