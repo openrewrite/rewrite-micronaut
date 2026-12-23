@@ -41,7 +41,7 @@ class RemoveWithJansiLogbackConfigurationTest implements RewriteTest {
         rewriteRun(mavenProject("project", srcMainResources(
           xml(//language=xml
             """
-              <configuration>  
+              <configuration>
                   <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
                       <withJansi>true</withJansi>
                       <!-- encoders are assigned the type
@@ -57,7 +57,7 @@ class RemoveWithJansiLogbackConfigurationTest implements RewriteTest {
               """,
             //language=xml
             """
-              <configuration>  
+              <configuration>
                   <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
                       <!-- encoders are assigned the type
                            ch.qos.logback.classic.encoder.PatternLayoutEncoder by default -->

@@ -46,29 +46,29 @@ class UpdateTaskExecutorsTest implements RewriteTest {
           srcMainJava(java("""
             import io.micronaut.scheduling.TaskExecutors;
             import io.micronaut.scheduling.annotation.ExecuteOn;
-                      
+
             import jakarta.inject.Singleton;
-                      
+
             @Singleton
             public class GenericService {
-                
+
                 @ExecuteOn(TaskExecutors.IO)
                 public void doSomeBlockingIOTask() {
-                
+
                 }
             }
             """, """
             import io.micronaut.scheduling.TaskExecutors;
             import io.micronaut.scheduling.annotation.ExecuteOn;
-                      
+
             import jakarta.inject.Singleton;
-                      
+
             @Singleton
             public class GenericService {
-                
+
                 @ExecuteOn(TaskExecutors.BLOCKING)
                 public void doSomeBlockingIOTask() {
-                
+
                 }
             }
             """))));
@@ -81,15 +81,15 @@ class UpdateTaskExecutorsTest implements RewriteTest {
           srcMainJava(java("""
             import io.micronaut.scheduling.TaskExecutors;
             import io.micronaut.scheduling.annotation.ExecuteOn;
-                      
+
             import jakarta.inject.Singleton;
-                      
+
             @Singleton
             public class GenericService {
-                
+
                 @ExecuteOn(TaskExecutors.SCHEDULED)
                 public void doSomeBlockingIOTask() {
-                
+
                 }
             }
             """))));

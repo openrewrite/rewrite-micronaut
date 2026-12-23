@@ -56,7 +56,7 @@ class TypeRequiresIntrospectionTest implements RewriteTest {
             package a.b;
             import io.micronaut.http.annotation.Controller;
             import io.micronaut.http.annotation.Get;
-        
+
             @Controller
             public class AbController {
                 @Get
@@ -82,7 +82,7 @@ class TypeRequiresIntrospectionTest implements RewriteTest {
           java(
             """
               package a.b;
-              
+
               public class C {
                   String name;
                   String getName() { return name;}
@@ -91,9 +91,9 @@ class TypeRequiresIntrospectionTest implements RewriteTest {
               """,
             """
               package a.b;
-              
+
               import io.micronaut.core.annotation.Introspected;
-              
+
               @Introspected
               public class C {
                   String name;
@@ -115,7 +115,7 @@ class TypeRequiresIntrospectionTest implements RewriteTest {
               import io.micronaut.http.annotation.Get;
               import io.micronaut.http.client.annotation.Client;
               import java.util.Optional;
-              
+
               @Client
               public interface AbcClient {
                   @Get
@@ -126,15 +126,15 @@ class TypeRequiresIntrospectionTest implements RewriteTest {
           java(
             """
               package a.b;
-              
+
               public class C {
               }
               """,
             """
               package a.b;
-              
+
               import io.micronaut.core.annotation.Introspected;
-              
+
               @Introspected
               public class C {
               }
@@ -153,7 +153,7 @@ class TypeRequiresIntrospectionTest implements RewriteTest {
               package a.b;
               import io.micronaut.http.annotation.Controller;
               import io.micronaut.http.annotation.Get;
-              
+
               @Controller
               public class AbController {
                   @Get
@@ -168,7 +168,7 @@ class TypeRequiresIntrospectionTest implements RewriteTest {
           java(
             """
               package a.b;
-              
+
               public class C {
                   String name;
                   String getName() { return name;}
@@ -177,9 +177,9 @@ class TypeRequiresIntrospectionTest implements RewriteTest {
               """,
             """
               package a.b;
-              
+
               import io.micronaut.core.annotation.Introspected;
-              
+
               @Introspected
               public class C {
                   String name;
@@ -202,7 +202,7 @@ class TypeRequiresIntrospectionTest implements RewriteTest {
               package a.b;
               import io.micronaut.http.annotation.Controller;
               import io.micronaut.http.annotation.Post;import java.util.List;
-              
+
               @Controller
               public class AbController {
                   @Post
@@ -214,15 +214,15 @@ class TypeRequiresIntrospectionTest implements RewriteTest {
           java(
             """
               package a.b;
-              
+
               public class C {
               }
               """,
             """
               package a.b;
-              
+
               import io.micronaut.core.annotation.Introspected;
-              
+
               @Introspected
               public class C {
               }
@@ -243,9 +243,9 @@ class TypeRequiresIntrospectionTest implements RewriteTest {
               java(
                 """
                   package a.b;
-              
+
                   import io.micronaut.core.annotation.Introspected;
-              
+
                   @Introspected
                   public class C {
                       String name;
@@ -265,11 +265,11 @@ class TypeRequiresIntrospectionTest implements RewriteTest {
                 """
                   package a.b;
                   import io.micronaut.http.annotation.Controller;
-              
+
                   @Controller
                   public class AbController {
                       AbcClient abcClient;
-              
+
                       public AbcClient client() {
                           return abcClient;
                       }
@@ -283,7 +283,7 @@ class TypeRequiresIntrospectionTest implements RewriteTest {
                   import io.micronaut.http.annotation.Get;
                   import io.micronaut.http.client.annotation.Client;
                   import java.util.Optional;
-              
+
                   @Client
                   public interface AbcClient {
                       @Get
@@ -302,7 +302,7 @@ class TypeRequiresIntrospectionTest implements RewriteTest {
                 """
                   package a.b;
                   import io.micronaut.http.annotation.Controller;
-              
+
                   @Controller
                   public class AbController {
                       private final CdService cdService;
@@ -315,9 +315,9 @@ class TypeRequiresIntrospectionTest implements RewriteTest {
               java(
                 """
                   package a.b;
-              
+
                   import io.micronaut.http.client.annotation.Client;
-              
+
                   @Client
                   public class CdService {
                   }
@@ -333,9 +333,9 @@ class TypeRequiresIntrospectionTest implements RewriteTest {
               java(
                 """
                   package api.model;
-              
+
                   import io.micronaut.core.annotation.Introspected;
-              
+
                   @Introspected
                   public class Event {
                   }
@@ -344,19 +344,19 @@ class TypeRequiresIntrospectionTest implements RewriteTest {
               java(
                 """
                   package api.services.support;
-              
+
                   import api.model.Event;
                   import api.services.EventsService;
                   import io.micronaut.http.annotation.Controller;
-              
+
                   @Controller
                   public class TrackEventFilter {
                       private final EventsService eventsService;
-              
+
                       public TrackEventFilter(EventsService eventsService) {
                           this.eventsService = eventsService;
                       }
-              
+
                       private Event trackEventError(String event, Throwable throwable) {
                           return eventsService.trackEvents("api", "id", new Event());
                       }
@@ -366,19 +366,19 @@ class TypeRequiresIntrospectionTest implements RewriteTest {
               java(
                 """
                       package api.services;
-              
+
                       import api.model.Event;
                       import io.micronaut.http.annotation.Controller;
                       import io.micronaut.http.annotation.Post;
                       import io.micronaut.http.client.annotation.Client;
-              
+
                       @Controller("/api")
                       @Client("eventService")
                       public interface EventsService {
                           @Post("/events")
                           Boolean trackEvents(String source, String track, Event... events);
                       }
-              
+
                   """
               )
             );

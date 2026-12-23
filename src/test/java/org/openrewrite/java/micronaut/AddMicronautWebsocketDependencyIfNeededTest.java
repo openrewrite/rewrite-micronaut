@@ -41,13 +41,13 @@ class AddMicronautWebsocketDependencyIfNeededTest extends Micronaut4RewriteTest 
     @Language("java")
     private final String annotatedWebsocketClass = """
           import io.micronaut.websocket.WebSocketBroadcaster;
-          import io.micronaut.websocket.annotation.ServerWebSocket;       
-          
+          import io.micronaut.websocket.annotation.ServerWebSocket;
+
           @ServerWebSocket("/chat/{topic}/{username}")
           public class ChatServerWebSocket {
-          
+
               private final WebSocketBroadcaster broadcaster;
-              
+
               public ChatServerWebSocket(WebSocketBroadcaster broadcaster) {
                   this.broadcaster = broadcaster;
               }
@@ -62,7 +62,7 @@ class AddMicronautWebsocketDependencyIfNeededTest extends Micronaut4RewriteTest 
                 plugins {
                     id("io.micronaut.application") version "%s"
                 }
-                
+
                 repositories {
                     mavenCentral()
                 }
@@ -70,11 +70,11 @@ class AddMicronautWebsocketDependencyIfNeededTest extends Micronaut4RewriteTest 
                 plugins {
                     id("io.micronaut.application") version "%s"
                 }
-                
+
                 repositories {
                     mavenCentral()
                 }
-                
+
                 dependencies {
                     implementation "io.micronaut:micronaut-websocket"
                 }

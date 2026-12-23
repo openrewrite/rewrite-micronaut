@@ -45,15 +45,15 @@ class UpdateMicronautEmailTest implements RewriteTest {
             import io.micronaut.email.EmailSender;
             import jakarta.inject.Singleton;
             import javax.mail.Message;
-            
+
             @Singleton
             public class CustomizedJavaMailService {
-            
+
                 private final EmailSender<Message, ?> emailSender;
-                
+
                 public CustomizedJavaMailService(EmailSender<Message, ?> emailSender) {
                     this.emailSender = emailSender;
-                }        
+                }
             }
         """;
 
@@ -62,15 +62,15 @@ class UpdateMicronautEmailTest implements RewriteTest {
             import io.micronaut.email.EmailSender;
             import jakarta.inject.Singleton;
             import jakarta.mail.Message;
-            
+
             @Singleton
             public class CustomizedJavaMailService {
-            
+
                 private final EmailSender<Message, ?> emailSender;
-                
+
                 public CustomizedJavaMailService(EmailSender<Message, ?> emailSender) {
                     this.emailSender = emailSender;
-                }        
+                }
             }
         """;
 

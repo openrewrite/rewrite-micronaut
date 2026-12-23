@@ -43,13 +43,13 @@ class AddMicronautRetryDependencyIfNeededTest extends Micronaut4RewriteTest {
     private final String retryableService = """
           import jakarta.inject.Singleton;
           import io.micronaut.retry.annotation.Retryable;
-          
+
           @Singleton
           public class PersonService {
-          
+
               @Retryable
               public void callFlakyRemote() {
-                  
+
               }
           }
       """;
@@ -62,7 +62,7 @@ class AddMicronautRetryDependencyIfNeededTest extends Micronaut4RewriteTest {
                 plugins {
                     id("io.micronaut.application") version "%s"
                 }
-                
+
                 repositories {
                     mavenCentral()
                 }
@@ -70,11 +70,11 @@ class AddMicronautRetryDependencyIfNeededTest extends Micronaut4RewriteTest {
                 plugins {
                     id("io.micronaut.application") version "%s"
                 }
-                
+
                 repositories {
                     mavenCentral()
                 }
-                
+
                 dependencies {
                     implementation "io.micronaut:micronaut-retry"
                 }

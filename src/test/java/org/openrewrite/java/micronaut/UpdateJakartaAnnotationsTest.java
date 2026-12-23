@@ -42,13 +42,13 @@ class UpdateJakartaAnnotationsTest extends Micronaut4RewriteTest {
     private final String annotatedJavaxClass = """
           import javax.annotation.PostConstruct;
           import jakarta.inject.Singleton;
-          
+
           @Singleton
           public class FooService {
-          
+
               @PostConstruct
               public void init() {
-              
+
               }
           }
       """;
@@ -57,13 +57,13 @@ class UpdateJakartaAnnotationsTest extends Micronaut4RewriteTest {
     private final String annotatedJakartaClass = """
           import jakarta.annotation.PostConstruct;
           import jakarta.inject.Singleton;
-          
+
           @Singleton
           public class FooService {
-          
+
               @PostConstruct
               public void init() {
-              
+
               }
           }
       """;
@@ -76,11 +76,11 @@ class UpdateJakartaAnnotationsTest extends Micronaut4RewriteTest {
                 plugins {
                     id("io.micronaut.application") version "%s"
                 }
-                
+
                 repositories {
                     mavenCentral()
                 }
-                
+
                 dependencies {
                     annotationProcessor("io.micronaut:micronaut-http-validation")
                     implementation("io.micronaut:micronaut-http-client")
@@ -92,11 +92,11 @@ class UpdateJakartaAnnotationsTest extends Micronaut4RewriteTest {
                 plugins {
                     id("io.micronaut.application") version "%s"
                 }
-                
+
                 repositories {
                     mavenCentral()
                 }
-                
+
                 dependencies {
                     annotationProcessor("io.micronaut:micronaut-http-validation")
                     implementation("io.micronaut:micronaut-http-client")
