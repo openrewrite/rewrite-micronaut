@@ -21,9 +21,11 @@ import org.openrewrite.test.RecipeSpec;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.openrewrite.gradle.Assertions.buildGradle;
+import static org.openrewrite.gradle.Assertions.settingsGradle;
 import static org.openrewrite.gradle.toolingapi.Assertions.withToolingApi;
 import static org.openrewrite.java.Assertions.mavenProject;
 import static org.openrewrite.maven.Assertions.pomXml;
+import static org.openrewrite.properties.Assertions.properties;
 
 class UpdateMicronautSessionTest extends Micronaut4RewriteTest {
 
@@ -67,6 +69,83 @@ class UpdateMicronautSessionTest extends Micronaut4RewriteTest {
                 }
                 """.formatted(latestMicronautVersion)
             )
+          )
+        );
+    }
+
+    @Test
+    void keepGradleDependencyVersionlessWhenMicronautPluginSuppliesPlatform() {
+        rewriteRun(
+          // Micronaut 3.7's Gradle plugin applies a Shadow plugin that Gradle 9 no longer supports
+          spec -> spec.recipeFromResources(
+              "org.openrewrite.java.micronaut.UpdateBuildToMicronaut4Version",
+              "org.openrewrite.java.micronaut.UpdateBuildPlugins",
+              "org.openrewrite.java.micronaut.UpdateMicronautSession")
+            .beforeRecipe(withToolingApi("8.14.5")),
+          properties(
+            "micronautVersion=" + getLatestMN3Version(),
+            "micronautVersion=" + latestMicronautVersion,
+            s -> s.path("gradle.properties")
+          ),
+          settingsGradle("include 'app'"),
+          //language=groovy
+          buildGradle(
+            """
+              plugins {
+                  id("io.micronaut.application") version "3.7.9"
+              }
+              repositories {
+                  mavenCentral()
+              }
+              dependencies {
+                  implementation("io.micronaut:micronaut-session")
+              }
+              """,
+            """
+              plugins {
+                  id("io.micronaut.application") version "%s"
+              }
+              repositories {
+                  mavenCentral()
+              }
+              dependencies {
+                  implementation("io.micronaut.session:micronaut-session")
+              }
+              """.formatted(latestApplicationPluginVersion),
+            s -> s.path("app/build.gradle")
+          )
+        );
+    }
+
+    @Test
+    void addVersionToGradleDependencyWhenBuildDeclaresMicronaut3Bom() {
+        rewriteRun(
+          spec -> spec.recipeFromResources(
+              "org.openrewrite.java.micronaut.UpdateBuildToMicronaut4Version",
+              "org.openrewrite.java.micronaut.UpdateMicronautSession")
+            .beforeRecipe(withToolingApi()),
+          properties(
+            "micronautVersion=" + getLatestMN3Version(),
+            "micronautVersion=" + latestMicronautVersion,
+            s -> s.path("gradle.properties")
+          ),
+          //language=groovy
+          buildGradle(
+            """
+              plugins {
+                  id "java-library"
+              }
+              repositories {
+                  mavenCentral()
+              }
+              dependencies {
+                  implementation(platform("io.micronaut:micronaut-bom:%s"))
+                  implementation("io.micronaut:micronaut-session")
+              }
+              """.formatted(getLatestMN3Version()),
+            spec -> spec.after(actual -> assertThat(actual)
+              .containsPattern("implementation\\(\"io.micronaut.session:micronaut-session:4\\.\\d+\\.\\d+\"\\)")
+              .actual())
           )
         );
     }
