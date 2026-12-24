@@ -18,11 +18,8 @@ package org.openrewrite.java.micronaut;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 import org.openrewrite.ExecutionContext;
-import org.openrewrite.gradle.DependencyVersionSelector;
-import org.openrewrite.gradle.marker.GradleBuildscript;
-import org.openrewrite.gradle.marker.GradlePluginDescriptor;
-import org.openrewrite.gradle.marker.GradleSettings;
 import org.openrewrite.maven.MavenDownloadingException;
+import org.openrewrite.maven.VersionSelector;
 import org.openrewrite.maven.internal.MavenPomDownloader;
 import org.openrewrite.maven.tree.GroupArtifact;
 import org.openrewrite.maven.tree.GroupArtifactVersion;
@@ -37,7 +34,6 @@ import java.util.Collection;
 import java.util.Optional;
 
 import static java.util.Collections.*;
-import static org.openrewrite.Tree.randomId;
 
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class MicronautVersionHelper {
@@ -70,17 +66,10 @@ public final class MicronautVersionHelper {
 
     public static Optional<String> getNewerGradlePluginVersion(String pluginId, String versionPattern, String currentVersion, ExecutionContext ctx) throws MavenDownloadingException {
         MavenRepository gradlePluginsRepo = new MavenRepository("gradle-plugins", "https://plugins.gradle.org/m2/", "true", "false", true, null, null, null, true);
-        GradleSettings gradleSettings = new GradleSettings(
-                randomId(),
-                singletonList(gradlePluginsRepo),
-                singletonList(new GradlePluginDescriptor("io.micronaut.gradle.MicronautApplicationPlugin", null)),
-                emptyMap(),
-                new GradleBuildscript(randomId(), singletonList(gradlePluginsRepo), emptyMap()));
-        return Optional.ofNullable(new DependencyVersionSelector(null, null, gradleSettings)
-                .select(new GroupArtifactVersion(pluginId, pluginId + ".gradle.plugin", currentVersion),
-                        "classpath",
-                        versionPattern,
-                        (String) null,
+        return Optional.ofNullable(VersionSelector.of(versionPattern, null, null).withExactAsGiven(true)
+                .upgrade(new GroupArtifactVersion(pluginId, pluginId + ".gradle.plugin", currentVersion),
+                        new MavenPomDownloader(ctx),
+                        singletonList(gradlePluginsRepo),
                         ctx));
     }
 }
