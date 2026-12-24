@@ -18,16 +18,19 @@ package org.openrewrite.java.micronaut;
 import lombok.Getter;
 import org.jspecify.annotations.Nullable;
 import org.openrewrite.*;
-import org.openrewrite.gradle.DependencyVersionSelector;
 import org.openrewrite.gradle.marker.GradleDependencyConfiguration;
 import org.openrewrite.gradle.marker.GradleDependencyConstraint;
 import org.openrewrite.gradle.marker.GradleProject;
 import org.openrewrite.gradle.trait.GradleDependency;
 import org.openrewrite.java.tree.JavaSourceFile;
 import org.openrewrite.maven.MavenDownloadingException;
+import org.openrewrite.maven.VersionSelector;
+import org.openrewrite.maven.internal.MavenPomDownloader;
 import org.openrewrite.maven.table.MavenMetadataFailures;
+import org.openrewrite.maven.tree.Dependency;
 import org.openrewrite.maven.tree.GroupArtifact;
 import org.openrewrite.maven.tree.GroupArtifactVersion;
+import org.openrewrite.maven.tree.MavenRepository;
 import org.openrewrite.maven.tree.ResolvedDependency;
 
 import java.util.*;
@@ -88,8 +91,7 @@ public class AddMicronautValidationDependencyVersion extends ScanningRecipe<Set<
                                     versions.size() == 1 ? versions.iterator().next() : null;
                             try {
                                 if (version == null) {
-                                    version = new DependencyVersionSelector(metadataFailures, project, null)
-                                            .select(new GroupArtifact(GROUP, artifact), dependency.getConfigurationName(), "4.x", null, executionContext);
+                                    version = selectVersion(project, dependency.getConfigurationName(), artifact, executionContext);
                                 }
                             } catch (MavenDownloadingException e) {
                                 return e.warn(dependency.getTree());
@@ -113,6 +115,23 @@ public class AddMicronautValidationDependencyVersion extends ScanningRecipe<Set<
                 return result;
             }
         };
+    }
+
+    private @Nullable String selectVersion(GradleProject project, String configuration, String artifact,
+                                           ExecutionContext ctx) throws MavenDownloadingException {
+        boolean buildscript = "classpath".equals(configuration);
+        List<MavenRepository> repositories = buildscript ?
+                project.getBuildscript().getMavenRepositories() : project.getMavenRepositories();
+        GradleDependencyConfiguration target = buildscript ?
+                project.getBuildscript().getConfiguration(configuration) : project.getConfiguration(configuration);
+        Dependency requested = target == null ? null : target.findRequestedDependency(GROUP, artifact);
+
+        VersionSelector versions = VersionSelector.of("4.x", null, metadataFailures);
+        MavenPomDownloader downloader = new MavenPomDownloader(ctx);
+        // Another declaration in this configuration may already request a version
+        return requested == null || requested.getVersion() == null ?
+                versions.select(new GroupArtifact(GROUP, artifact), null, downloader, repositories, ctx) :
+                versions.upgrade(new GroupArtifactVersion(GROUP, artifact, requested.getVersion()), downloader, repositories, ctx);
     }
 
     private static Set<String> versionsIn(GradleProject project) {

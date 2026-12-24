@@ -21,6 +21,7 @@ import org.openrewrite.DocumentExample;
 import org.openrewrite.gradle.AddDependency;
 import org.openrewrite.test.RecipeSpec;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.openrewrite.gradle.Assertions.buildGradle;
 import static org.openrewrite.gradle.toolingapi.Assertions.withToolingApi;
 import static org.openrewrite.java.Assertions.mavenProject;
@@ -148,6 +149,21 @@ class AddMicronautValidationDependencyVersionTest extends MicronautRewriteTest {
                   annotationProcessor 'io.micronaut.validation:micronaut-validation-processor:4.0.0'
               }
               """)));
+    }
+
+    @Test
+    void selectLatestVersionWhenNoneInUse() {
+        rewriteRun(buildGradle(
+          """
+            plugins { id 'java' }
+            repositories { mavenCentral() }
+            dependencies {
+                annotationProcessor 'io.micronaut.validation:micronaut-validation-processor'
+            }
+            """,
+          spec -> spec.after(actual -> assertThat(actual)
+            .containsPattern("micronaut-validation-processor:4\\.\\d+\\.\\d+'")
+            .actual())));
     }
 
     @Nested
