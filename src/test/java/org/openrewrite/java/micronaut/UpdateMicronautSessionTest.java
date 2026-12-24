@@ -47,23 +47,25 @@ class UpdateMicronautSessionTest extends Micronaut4RewriteTest {
                     id "java-library"
                 }
                 dependencies {
+                    implementation(platform("io.micronaut.platform:micronaut-platform:%s"))
                     implementation("io.micronaut:micronaut-session")
                 }
                 repositories {
                     mavenCentral()
                 }
-                """,
+                """.formatted(latestMicronautVersion),
               """
                 plugins {
                     id "java-library"
                 }
                 dependencies {
+                    implementation(platform("io.micronaut.platform:micronaut-platform:%s"))
                     implementation("io.micronaut.session:micronaut-session")
                 }
                 repositories {
                     mavenCentral()
                 }
-                """
+                """.formatted(latestMicronautVersion)
             )
           )
         );
