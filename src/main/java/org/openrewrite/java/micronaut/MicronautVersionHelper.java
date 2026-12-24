@@ -80,7 +80,7 @@ public final class MicronautVersionHelper {
                 .select(new GroupArtifactVersion(pluginId, pluginId + ".gradle.plugin", currentVersion),
                         "classpath",
                         versionPattern,
-                        (String) null,
+                        null,
                         ctx));
     }
 }
