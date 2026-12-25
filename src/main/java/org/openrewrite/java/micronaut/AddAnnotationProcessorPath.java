@@ -36,29 +36,29 @@ import static java.util.Objects.requireNonNull;
 public class AddAnnotationProcessorPath extends ScanningRecipe<AddAnnotationProcessorPath.Scanned> {
 
     @Option(displayName = "GroupId",
-            description = "The groupId to use.",
-            example = "corp.internal.openrewrite.recipe")
+      description = "The groupId to use.",
+      example = "corp.internal.openrewrite.recipe")
     String groupId;
 
     @Option(displayName = "ArtifactId",
-            description = "The artifactId to use.",
-            example = "my-new-annotation-processor")
+      description = "The artifactId to use.",
+      example = "my-new-annotation-processor")
     String artifactId;
 
     @Option(displayName = "Version",
-            description = "An exact version string for the annotation processor path.",
-            example = "${micronaut.validation}")
+      description = "An exact version string for the annotation processor path.",
+      example = "${micronaut.validation}")
     String version;
 
     @Option(displayName = "Only if using",
-            description = "Used to determine if the annotation processor will be added.",
-            example = "jakarta.validation.constraints.*")
+      description = "Used to determine if the annotation processor will be added.",
+      example = "jakarta.validation.constraints.*")
     String onlyIfUsing;
 
     @Option(displayName = "Exclusions",
-            description = "A list of exclusions to apply to the annotation processor path in the format groupId:artifactId",
-            example = "io.micronaut:micronaut-inject",
-            required = false)
+      description = "A list of exclusions to apply to the annotation processor path in the format groupId:artifactId",
+      example = "io.micronaut:micronaut-inject",
+      required = false)
     @Nullable
     List<String> exclusions;
 
@@ -107,8 +107,8 @@ public class AddAnnotationProcessorPath extends ScanningRecipe<AddAnnotationProc
         @Override
         public Xml.Tag visitTag(Xml.Tag tag, ExecutionContext ctx) {
             if (ANNOTATION_PROCESSOR_PATH_MATCHER.matches(getCursor()) &&
-                    groupId.equals(tag.getChildValue("groupId").orElse(null)) &&
-                    artifactId.equals(tag.getChildValue("artifactId").orElse(null))) {
+              groupId.equals(tag.getChildValue("groupId").orElse(null)) &&
+              artifactId.equals(tag.getChildValue("artifactId").orElse(null))) {
                 getCursor().putMessageOnFirstEnclosing(Xml.Document.class, "alreadyHasAnnotationProcessor", true);
                 return tag;
             }
@@ -137,12 +137,12 @@ public class AddAnnotationProcessorPath extends ScanningRecipe<AddAnnotationProc
         public Xml.Tag visitTag(Xml.Tag tag, ExecutionContext ctx) {
             if (ANNOTATION_PROCESSOR_PATHS_MATCHER.matches(getCursor())) {
                 Xml.Tag pathTag = Xml.Tag.build(
-                        "\n<path>\n" +
-                                "<groupId>" + groupId + "</groupId>\n" +
-                                "<artifactId>" + artifactId + "</artifactId>\n" +
-                                "<version>" + version + "</version>\n" +
-                                buildExclusionsContent() +
-                                "</path>"
+                  "\n<path>\n" +
+                    "<groupId>" + groupId + "</groupId>\n" +
+                    "<artifactId>" + artifactId + "</artifactId>\n" +
+                    "<version>" + version + "</version>\n" +
+                    buildExclusionsContent() +
+                    "</path>"
                 );
 
                 doAfterVisit(new AddToTagVisitor<>(tag, pathTag));
@@ -159,8 +159,8 @@ public class AddAnnotationProcessorPath extends ScanningRecipe<AddAnnotationProc
                 return "";
             }
             return "<exclusions>\n" +
-                    MavenExclusions.buildContent(exclusions) +
-                    "</exclusions>";
+              MavenExclusions.buildContent(exclusions) +
+              "</exclusions>";
         }
     }
 

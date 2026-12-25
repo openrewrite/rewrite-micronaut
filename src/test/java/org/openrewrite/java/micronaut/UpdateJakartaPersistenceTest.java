@@ -40,113 +40,113 @@ class UpdateJakartaPersistenceTest extends MicronautRewriteTest {
 
     @Language("java")
     private final String annotatedJavaxClass = """
-            import javax.persistence.Entity;
-            import javax.persistence.Id;
-            import javax.persistence.GeneratedValue;
+          import javax.persistence.Entity;
+          import javax.persistence.Id;
+          import javax.persistence.GeneratedValue;
 
-            @Entity
-            public class Person {
+          @Entity
+          public class Person {
 
-                @Id
-                @GeneratedValue
-                private Long id;
-            }
-        """;
+              @Id
+              @GeneratedValue
+              private Long id;
+          }
+      """;
 
     @Language("java")
     private final String annotatedJakartaClass = """
-            import jakarta.persistence.Entity;
-            import jakarta.persistence.Id;
-            import jakarta.persistence.GeneratedValue;
+          import jakarta.persistence.Entity;
+          import jakarta.persistence.Id;
+          import jakarta.persistence.GeneratedValue;
 
-            @Entity
-            public class Person {
+          @Entity
+          public class Person {
 
-                @Id
-                @GeneratedValue
-                private Long id;
-            }
-        """;
+              @Id
+              @GeneratedValue
+              private Long id;
+          }
+      """;
 
     @Test
     void updateJavaCodeWithGradleBuild() {
         rewriteRun(mavenProject("project", srcMainJava(java(annotatedJavaxClass, annotatedJakartaClass)),
-                properties("micronautVersion=3.9.2", s -> s.path("gradle.properties")),
-                //language=groovy
-                buildGradle("""
-                            plugins {
-                                id("io.micronaut.application") version "3.7.9"
-                            }
+          properties("micronautVersion=3.9.2", s -> s.path("gradle.properties")),
+          //language=groovy
+          buildGradle("""
+                plugins {
+                    id("io.micronaut.application") version "3.7.9"
+                }
 
-                            repositories {
-                                mavenCentral()
-                            }
+                repositories {
+                    mavenCentral()
+                }
 
-                            dependencies {
-                                 annotationProcessor("io.micronaut.data:micronaut-data-processor")
-                                 annotationProcessor("io.micronaut:micronaut-http-validation")
-                                 implementation("io.micronaut:micronaut-http-client")
-                                 implementation("io.micronaut:micronaut-jackson-databind")
-                                 implementation("io.micronaut.data:micronaut-data-hibernate-jpa")
-                                 implementation("io.micronaut.sql:micronaut-jdbc-hikari")
-                                 runtimeOnly("ch.qos.logback:logback-classic")
-                                 runtimeOnly("com.h2database:h2")
-                             }
-                        """)));
+                dependencies {
+                     annotationProcessor("io.micronaut.data:micronaut-data-processor")
+                     annotationProcessor("io.micronaut:micronaut-http-validation")
+                     implementation("io.micronaut:micronaut-http-client")
+                     implementation("io.micronaut:micronaut-jackson-databind")
+                     implementation("io.micronaut.data:micronaut-data-hibernate-jpa")
+                     implementation("io.micronaut.sql:micronaut-jdbc-hikari")
+                     runtimeOnly("ch.qos.logback:logback-classic")
+                     runtimeOnly("com.h2database:h2")
+                 }
+            """)));
     }
 
     @Test
     void updateJavaCodeWithMavenBuild() {
         rewriteRun(mavenProject("project", srcMainJava(java(annotatedJavaxClass, annotatedJakartaClass)),
-                //language=xml
-                pomXml("""
-                            <project>
-                                <groupId>com.mycompany.app</groupId>
-                                <artifactId>my-app</artifactId>
-                                <version>1</version>
-                                <parent>
-                                    <groupId>io.micronaut</groupId>
-                                    <artifactId>micronaut-parent</artifactId>
-                                    <version>3.9.2</version>
-                                </parent>
-                                <dependencies>
-                                    <dependency>
-                                        <groupId>io.micronaut</groupId>
-                                        <artifactId>micronaut-http-client</artifactId>
-                                        <scope>compile</scope>
-                                    </dependency>
-                                    <dependency>
-                                        <groupId>io.micronaut</groupId>
-                                        <artifactId>micronaut-http-server-netty</artifactId>
-                                        <scope>compile</scope>
-                                    </dependency>
-                                    <dependency>
-                                        <groupId>io.micronaut</groupId>
-                                        <artifactId>micronaut-jackson-databind</artifactId>
-                                        <scope>compile</scope>
-                                    </dependency>
-                                    <dependency>
-                                        <groupId>io.micronaut.data</groupId>
-                                        <artifactId>micronaut-data-hibernate-jpa</artifactId>
-                                        <scope>compile</scope>
-                                    </dependency>
-                                    <dependency>
-                                        <groupId>io.micronaut.sql</groupId>
-                                        <artifactId>micronaut-jdbc-hikari</artifactId>
-                                        <scope>compile</scope>
-                                    </dependency>
-                                    <dependency>
-                                        <groupId>ch.qos.logback</groupId>
-                                        <artifactId>logback-classic</artifactId>
-                                        <scope>runtime</scope>
-                                    </dependency>
-                                    <dependency>
-                                        <groupId>com.h2database</groupId>
-                                        <artifactId>h2</artifactId>
-                                        <scope>runtime</scope>
-                                    </dependency>
-                                </dependencies>
-                            </project>
-                        """)));
+          //language=xml
+          pomXml("""
+                <project>
+                    <groupId>com.mycompany.app</groupId>
+                    <artifactId>my-app</artifactId>
+                    <version>1</version>
+                    <parent>
+                        <groupId>io.micronaut</groupId>
+                        <artifactId>micronaut-parent</artifactId>
+                        <version>3.9.2</version>
+                    </parent>
+                    <dependencies>
+                        <dependency>
+                            <groupId>io.micronaut</groupId>
+                            <artifactId>micronaut-http-client</artifactId>
+                            <scope>compile</scope>
+                        </dependency>
+                        <dependency>
+                            <groupId>io.micronaut</groupId>
+                            <artifactId>micronaut-http-server-netty</artifactId>
+                            <scope>compile</scope>
+                        </dependency>
+                        <dependency>
+                            <groupId>io.micronaut</groupId>
+                            <artifactId>micronaut-jackson-databind</artifactId>
+                            <scope>compile</scope>
+                        </dependency>
+                        <dependency>
+                            <groupId>io.micronaut.data</groupId>
+                            <artifactId>micronaut-data-hibernate-jpa</artifactId>
+                            <scope>compile</scope>
+                        </dependency>
+                        <dependency>
+                            <groupId>io.micronaut.sql</groupId>
+                            <artifactId>micronaut-jdbc-hikari</artifactId>
+                            <scope>compile</scope>
+                        </dependency>
+                        <dependency>
+                            <groupId>ch.qos.logback</groupId>
+                            <artifactId>logback-classic</artifactId>
+                            <scope>runtime</scope>
+                        </dependency>
+                        <dependency>
+                            <groupId>com.h2database</groupId>
+                            <artifactId>h2</artifactId>
+                            <scope>runtime</scope>
+                        </dependency>
+                    </dependencies>
+                </project>
+            """)));
     }
 }

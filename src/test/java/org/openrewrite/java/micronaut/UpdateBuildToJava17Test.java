@@ -45,13 +45,13 @@ class UpdateBuildToJava17Test extends MicronautRewriteTest {
                     targetCompatibility = JavaVersion.toVersion("1.8")
                 }
                 """, """
-                version = "0.1.0-SNAPSHOT"
-                group = "com.example"
-                java {
-                    sourceCompatibility = JavaVersion.toVersion("17")
-                    targetCompatibility = JavaVersion.toVersion("17")
-                }
-                """
+              version = "0.1.0-SNAPSHOT"
+              group = "com.example"
+              java {
+                  sourceCompatibility = JavaVersion.toVersion("17")
+                  targetCompatibility = JavaVersion.toVersion("17")
+              }
+              """
             )
           )
         );
@@ -76,18 +76,18 @@ class UpdateBuildToJava17Test extends MicronautRewriteTest {
                         </properties>
                     </project>
                 """, """
-                          <project>
-                              <modelVersion>4.0.0</modelVersion>
-                              <groupId>com.mycompany.app</groupId>
-                              <artifactId>my-app</artifactId>
-                              <version>1</version>
-                              <properties>
-                                  <packaging>jar</packaging>
-                                  <jdk.version>17</jdk.version>
-                                  <release.version>17</release.version>
-                              </properties>
-                          </project>
-                """
+                        <project>
+                            <modelVersion>4.0.0</modelVersion>
+                            <groupId>com.mycompany.app</groupId>
+                            <artifactId>my-app</artifactId>
+                            <version>1</version>
+                            <properties>
+                                <packaging>jar</packaging>
+                                <jdk.version>17</jdk.version>
+                                <release.version>17</release.version>
+                            </properties>
+                        </project>
+              """
             )
           )
         );

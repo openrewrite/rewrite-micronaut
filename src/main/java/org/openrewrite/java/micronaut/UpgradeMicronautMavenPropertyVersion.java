@@ -31,8 +31,8 @@ import org.openrewrite.xml.tree.Xml;
 @Value
 public class UpgradeMicronautMavenPropertyVersion extends Recipe {
     @Option(displayName = "New version",
-            description = "An exact version number, or node-style semver selector used to select the version number.",
-            example = "4.x")
+      description = "An exact version number, or node-style semver selector used to select the version number.",
+      example = "4.x")
     String newVersion;
 
     @Override
@@ -60,7 +60,7 @@ public class UpgradeMicronautMavenPropertyVersion extends Recipe {
                 if (StringUtils.isNotEmpty(currentVersion)) {
                     try {
                         MicronautVersionHelper.getNewerVersion(newVersion, currentVersion, ctx)
-                                .ifPresent(latestVersion -> doAfterVisit(new ChangePropertyValue("micronaut.version", latestVersion, false, true).getVisitor()));
+                          .ifPresent(latestVersion -> doAfterVisit(new ChangePropertyValue("micronaut.version", latestVersion, false, true).getVisitor()));
                     } catch (MavenDownloadingException e) {
                         return Markup.warn(document, e);
                     }

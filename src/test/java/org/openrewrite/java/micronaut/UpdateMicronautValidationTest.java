@@ -34,14 +34,14 @@ class UpdateMicronautValidationTest extends Micronaut4RewriteTest {
     @Override
     public void defaults(RecipeSpec spec) {
         spec.parser(JavaParser.fromJavaVersion()
-            .classpathFromResources(new InMemoryExecutionContext(),
-              "validation-api-2.*",
-              "jakarta.validation-api-3.*",
-              "jakarta.inject-api-2.*"))
+          .classpathFromResources(new InMemoryExecutionContext(),
+            "validation-api-2.*",
+            "jakarta.validation-api-3.*",
+            "jakarta.inject-api-2.*"))
           .recipeFromResources(
-              "org.openrewrite.java.micronaut.UpdateMicronautPlatformBom",
-              "org.openrewrite.java.micronaut.UpdateBuildPlugins",
-              "org.openrewrite.java.micronaut.UpdateMicronautValidation");
+            "org.openrewrite.java.micronaut.UpdateMicronautPlatformBom",
+            "org.openrewrite.java.micronaut.UpdateBuildPlugins",
+            "org.openrewrite.java.micronaut.UpdateMicronautValidation");
     }
 
     @Language("java")
@@ -141,45 +141,45 @@ class UpdateMicronautValidationTest extends Micronaut4RewriteTest {
     void updateJavaCodeAndModifyGradleDependencies() {
         rewriteRun(spec -> spec.beforeRecipe(withToolingApi("8.14.5")),
           mavenProject("project", properties("micronautVersion=" + getLatestMN3Version(), s -> s.path("gradle.properties")), srcMainJava(java(annotatedJavaxClass, annotatedJakartaClass)),
-          //language=groovy
-          buildGradle("""
-            plugins {
-                id("io.micronaut.application") version "3.7.10"
-            }
+            //language=groovy
+            buildGradle("""
+              plugins {
+                  id("io.micronaut.application") version "3.7.10"
+              }
 
-            repositories {
-                mavenCentral()
-            }
+              repositories {
+                  mavenCentral()
+              }
 
-            dependencies {
-                annotationProcessor platform("io.micronaut.validation:micronaut-validation-bom:4.0.0")
-                implementation platform("io.micronaut.validation:micronaut-validation-bom:4.0.0")
-                annotationProcessor("io.micronaut:micronaut-http-validation")
-                implementation("io.micronaut:micronaut-http-client")
-                implementation("io.micronaut:micronaut-jackson-databind")
-                implementation("io.micronaut:micronaut-validation")
-                runtimeOnly("ch.qos.logback:logback-classic")
-            }
-            """, """
-            plugins {
-                id("io.micronaut.application") version "%s"
-            }
+              dependencies {
+                  annotationProcessor platform("io.micronaut.validation:micronaut-validation-bom:4.0.0")
+                  implementation platform("io.micronaut.validation:micronaut-validation-bom:4.0.0")
+                  annotationProcessor("io.micronaut:micronaut-http-validation")
+                  implementation("io.micronaut:micronaut-http-client")
+                  implementation("io.micronaut:micronaut-jackson-databind")
+                  implementation("io.micronaut:micronaut-validation")
+                  runtimeOnly("ch.qos.logback:logback-classic")
+              }
+              """, """
+              plugins {
+                  id("io.micronaut.application") version "%s"
+              }
 
-            repositories {
-                mavenCentral()
-            }
+              repositories {
+                  mavenCentral()
+              }
 
-            dependencies {
-                annotationProcessor platform("io.micronaut.validation:micronaut-validation-bom:4.0.0")
-                implementation platform("io.micronaut.validation:micronaut-validation-bom:4.0.0")
-                annotationProcessor("io.micronaut:micronaut-http-validation")
-                annotationProcessor "io.micronaut.validation:micronaut-validation-processor"
-                implementation("io.micronaut:micronaut-http-client")
-                implementation("io.micronaut:micronaut-jackson-databind")
-                implementation "io.micronaut.validation:micronaut-validation"
-                runtimeOnly("ch.qos.logback:logback-classic")
-            }
-            """.formatted(latestApplicationPluginVersion))));
+              dependencies {
+                  annotationProcessor platform("io.micronaut.validation:micronaut-validation-bom:4.0.0")
+                  implementation platform("io.micronaut.validation:micronaut-validation-bom:4.0.0")
+                  annotationProcessor("io.micronaut:micronaut-http-validation")
+                  annotationProcessor "io.micronaut.validation:micronaut-validation-processor"
+                  implementation("io.micronaut:micronaut-http-client")
+                  implementation("io.micronaut:micronaut-jackson-databind")
+                  implementation "io.micronaut.validation:micronaut-validation"
+                  runtimeOnly("ch.qos.logback:logback-classic")
+              }
+              """.formatted(latestApplicationPluginVersion))));
     }
 
     // Micronaut 3.7's Gradle plugin applies a Shadow plugin that Gradle 9 no longer supports
@@ -187,335 +187,335 @@ class UpdateMicronautValidationTest extends Micronaut4RewriteTest {
     void updateJavaCodeAndAddMissingGradleDependencies() {
         rewriteRun(spec -> spec.beforeRecipe(withToolingApi("8.14.5")),
           mavenProject("project", properties("micronautVersion=" + getLatestMN3Version(), s -> s.path("gradle.properties")), srcMainJava(java(annotatedJavaxClass, annotatedJakartaClass)),
-          //language=groovy
-          buildGradle("""
-            plugins {
-                id("io.micronaut.application") version "3.7.10"
-            }
+            //language=groovy
+            buildGradle("""
+              plugins {
+                  id("io.micronaut.application") version "3.7.10"
+              }
 
-            repositories {
-                mavenCentral()
-            }
+              repositories {
+                  mavenCentral()
+              }
 
-            dependencies {
-                annotationProcessor platform("io.micronaut.validation:micronaut-validation-bom:4.0.0")
-                implementation platform("io.micronaut.validation:micronaut-validation-bom:4.0.0")
-                annotationProcessor("io.micronaut:micronaut-http-validation")
-                implementation("io.micronaut:micronaut-http-client")
-                implementation("io.micronaut:micronaut-jackson-databind")
-                runtimeOnly("ch.qos.logback:logback-classic")
-            }
-            """, """
-            plugins {
-                id("io.micronaut.application") version "%s"
-            }
+              dependencies {
+                  annotationProcessor platform("io.micronaut.validation:micronaut-validation-bom:4.0.0")
+                  implementation platform("io.micronaut.validation:micronaut-validation-bom:4.0.0")
+                  annotationProcessor("io.micronaut:micronaut-http-validation")
+                  implementation("io.micronaut:micronaut-http-client")
+                  implementation("io.micronaut:micronaut-jackson-databind")
+                  runtimeOnly("ch.qos.logback:logback-classic")
+              }
+              """, """
+              plugins {
+                  id("io.micronaut.application") version "%s"
+              }
 
-            repositories {
-                mavenCentral()
-            }
+              repositories {
+                  mavenCentral()
+              }
 
-            dependencies {
-                annotationProcessor platform("io.micronaut.validation:micronaut-validation-bom:4.0.0")
-                implementation platform("io.micronaut.validation:micronaut-validation-bom:4.0.0")
-                annotationProcessor("io.micronaut:micronaut-http-validation")
-                annotationProcessor "io.micronaut.validation:micronaut-validation-processor"
-                implementation("io.micronaut:micronaut-http-client")
-                implementation("io.micronaut:micronaut-jackson-databind")
-                implementation "io.micronaut.validation:micronaut-validation"
-                runtimeOnly("ch.qos.logback:logback-classic")
-            }
-            """.formatted(latestApplicationPluginVersion))));
+              dependencies {
+                  annotationProcessor platform("io.micronaut.validation:micronaut-validation-bom:4.0.0")
+                  implementation platform("io.micronaut.validation:micronaut-validation-bom:4.0.0")
+                  annotationProcessor("io.micronaut:micronaut-http-validation")
+                  annotationProcessor "io.micronaut.validation:micronaut-validation-processor"
+                  implementation("io.micronaut:micronaut-http-client")
+                  implementation("io.micronaut:micronaut-jackson-databind")
+                  implementation "io.micronaut.validation:micronaut-validation"
+                  runtimeOnly("ch.qos.logback:logback-classic")
+              }
+              """.formatted(latestApplicationPluginVersion))));
     }
 
     @Test
     void updateJavaCodeAndModifyMavenDependencies() {
         rewriteRun(
           mavenProject("project", srcMainJava(java(annotatedJavaxClass, annotatedJakartaClass)),
-          //language=xml
-          pomXml("""
-            <project>
-                <groupId>com.mycompany.app</groupId>
-                <artifactId>my-app</artifactId>
-                <version>1</version>
-                <parent>
-                    <groupId>io.micronaut</groupId>
-                    <artifactId>micronaut-parent</artifactId>
-                    <version>%s</version>
-                </parent>
-                <dependencies>
-                    <dependency>
-                        <groupId>io.micronaut</groupId>
-                        <artifactId>micronaut-http-client</artifactId>
-                        <scope>compile</scope>
-                    </dependency>
-                    <dependency>
-                        <groupId>io.micronaut</groupId>
-                        <artifactId>micronaut-http-server-netty</artifactId>
-                        <scope>compile</scope>
-                    </dependency>
-                    <dependency>
-                        <groupId>io.micronaut</groupId>
-                        <artifactId>micronaut-jackson-databind</artifactId>
-                        <scope>compile</scope>
-                    </dependency>
-                    <dependency>
-                        <groupId>io.micronaut</groupId>
-                        <artifactId>micronaut-validation</artifactId>
-                        <scope>compile</scope>
-                    </dependency>
-                    <dependency>
-                        <groupId>ch.qos.logback</groupId>
-                        <artifactId>logback-classic</artifactId>
-                        <scope>runtime</scope>
-                    </dependency>
-                </dependencies>
-                <build>
-                    <plugins>
-                        <plugin>
-                            <groupId>io.micronaut.build</groupId>
-                            <artifactId>micronaut-maven-plugin</artifactId>
-                        </plugin>
-                        <plugin>
-                            <groupId>org.apache.maven.plugins</groupId>
-                            <artifactId>maven-compiler-plugin</artifactId>
-                            <configuration>
-                                <annotationProcessorPaths combine.children="append">
-                                    <path>
-                                        <groupId>io.micronaut</groupId>
-                                        <artifactId>micronaut-http-validation</artifactId>
-                                        <version>${micronaut.version}</version>
-                                    </path>
-                                </annotationProcessorPaths>
-                                <compilerArgs>
-                                    <arg>-Amicronaut.processing.group=com.example</arg>
-                                    <arg>-Amicronaut.processing.module=demo</arg>
-                                </compilerArgs>
-                            </configuration>
-                        </plugin>
-                    </plugins>
-                </build>
-            </project>
-            """.formatted(getLatestMN3Version()),
-            spec -> spec.after(actual -> assertThat(actual)
-              .containsPattern("<dependencyManagement>(.*|\\s)*<artifactId>micronaut-validation</artifactId>\\s*<version>3\\.\\d+\\.\\d+</version>(.*|\\s)*</dependencyManagement>")
-              .actual()
-            ))));
+            //language=xml
+            pomXml("""
+              <project>
+                  <groupId>com.mycompany.app</groupId>
+                  <artifactId>my-app</artifactId>
+                  <version>1</version>
+                  <parent>
+                      <groupId>io.micronaut</groupId>
+                      <artifactId>micronaut-parent</artifactId>
+                      <version>%s</version>
+                  </parent>
+                  <dependencies>
+                      <dependency>
+                          <groupId>io.micronaut</groupId>
+                          <artifactId>micronaut-http-client</artifactId>
+                          <scope>compile</scope>
+                      </dependency>
+                      <dependency>
+                          <groupId>io.micronaut</groupId>
+                          <artifactId>micronaut-http-server-netty</artifactId>
+                          <scope>compile</scope>
+                      </dependency>
+                      <dependency>
+                          <groupId>io.micronaut</groupId>
+                          <artifactId>micronaut-jackson-databind</artifactId>
+                          <scope>compile</scope>
+                      </dependency>
+                      <dependency>
+                          <groupId>io.micronaut</groupId>
+                          <artifactId>micronaut-validation</artifactId>
+                          <scope>compile</scope>
+                      </dependency>
+                      <dependency>
+                          <groupId>ch.qos.logback</groupId>
+                          <artifactId>logback-classic</artifactId>
+                          <scope>runtime</scope>
+                      </dependency>
+                  </dependencies>
+                  <build>
+                      <plugins>
+                          <plugin>
+                              <groupId>io.micronaut.build</groupId>
+                              <artifactId>micronaut-maven-plugin</artifactId>
+                          </plugin>
+                          <plugin>
+                              <groupId>org.apache.maven.plugins</groupId>
+                              <artifactId>maven-compiler-plugin</artifactId>
+                              <configuration>
+                                  <annotationProcessorPaths combine.children="append">
+                                      <path>
+                                          <groupId>io.micronaut</groupId>
+                                          <artifactId>micronaut-http-validation</artifactId>
+                                          <version>${micronaut.version}</version>
+                                      </path>
+                                  </annotationProcessorPaths>
+                                  <compilerArgs>
+                                      <arg>-Amicronaut.processing.group=com.example</arg>
+                                      <arg>-Amicronaut.processing.module=demo</arg>
+                                  </compilerArgs>
+                              </configuration>
+                          </plugin>
+                      </plugins>
+                  </build>
+              </project>
+              """.formatted(getLatestMN3Version()),
+              spec -> spec.after(actual -> assertThat(actual)
+                  .containsPattern("<dependencyManagement>(.*|\\s)*<artifactId>micronaut-validation</artifactId>\\s*<version>3\\.\\d+\\.\\d+</version>(.*|\\s)*</dependencyManagement>")
+                  .actual()
+              ))));
     }
 
     @Test
     void updateJavaCodeAndModifyMavenDependenciesAndAnnotationProcessor() {
         rewriteRun(
           mavenProject("project", srcMainJava(java(annotatedJavaxClass, annotatedJakartaClass)),
-          //language=xml
-          pomXml("""
-            <project>
-                <groupId>com.mycompany.app</groupId>
-                <artifactId>my-app</artifactId>
-                <version>1</version>
-                <parent>
-                    <groupId>io.micronaut</groupId>
-                    <artifactId>micronaut-parent</artifactId>
-                    <version>%s</version>
-                </parent>
-                <dependencies>
-                    <dependency>
-                        <groupId>io.micronaut</groupId>
-                        <artifactId>micronaut-http-client</artifactId>
-                        <scope>compile</scope>
-                    </dependency>
-                    <dependency>
-                        <groupId>io.micronaut</groupId>
-                        <artifactId>micronaut-http-server-netty</artifactId>
-                        <scope>compile</scope>
-                    </dependency>
-                    <dependency>
-                        <groupId>io.micronaut</groupId>
-                        <artifactId>micronaut-jackson-databind</artifactId>
-                        <scope>compile</scope>
-                    </dependency>
-                    <dependency>
-                        <groupId>io.micronaut</groupId>
-                        <artifactId>micronaut-validation</artifactId>
-                        <scope>compile</scope>
-                    </dependency>
-                    <dependency>
-                        <groupId>ch.qos.logback</groupId>
-                        <artifactId>logback-classic</artifactId>
-                        <scope>runtime</scope>
-                    </dependency>
-                </dependencies>
-                <build>
-                    <plugins>
-                        <plugin>
-                            <groupId>io.micronaut.build</groupId>
-                            <artifactId>micronaut-maven-plugin</artifactId>
-                        </plugin>
-                        <plugin>
-                            <groupId>org.apache.maven.plugins</groupId>
-                            <artifactId>maven-compiler-plugin</artifactId>
-                            <configuration>
-                                <annotationProcessorPaths combine.children="append">
-                                    <path>
-                                        <groupId>io.micronaut</groupId>
-                                        <artifactId>micronaut-http-validation</artifactId>
-                                        <version>${micronaut.version}</version>
-                                    </path>
-                                    <path>
-                                        <groupId>io.micronaut</groupId>
-                                        <artifactId>micronaut-validation</artifactId>
-                                        <version>${micronaut.version}</version>
-                                    </path>
-                                </annotationProcessorPaths>
-                                <compilerArgs>
-                                    <arg>-Amicronaut.processing.group=com.example</arg>
-                                    <arg>-Amicronaut.processing.module=demo</arg>
-                                </compilerArgs>
-                            </configuration>
-                        </plugin>
-                    </plugins>
-                </build>
-            </project>
-            """.formatted(getLatestMN3Version()),
-            spec -> spec.after(actual -> assertThat(actual).containsPattern("<artifactId>micronaut-validation</artifactId>\\s*<version>3\\.\\d+\\.\\d+</version>").actual()))));
+            //language=xml
+            pomXml("""
+              <project>
+                  <groupId>com.mycompany.app</groupId>
+                  <artifactId>my-app</artifactId>
+                  <version>1</version>
+                  <parent>
+                      <groupId>io.micronaut</groupId>
+                      <artifactId>micronaut-parent</artifactId>
+                      <version>%s</version>
+                  </parent>
+                  <dependencies>
+                      <dependency>
+                          <groupId>io.micronaut</groupId>
+                          <artifactId>micronaut-http-client</artifactId>
+                          <scope>compile</scope>
+                      </dependency>
+                      <dependency>
+                          <groupId>io.micronaut</groupId>
+                          <artifactId>micronaut-http-server-netty</artifactId>
+                          <scope>compile</scope>
+                      </dependency>
+                      <dependency>
+                          <groupId>io.micronaut</groupId>
+                          <artifactId>micronaut-jackson-databind</artifactId>
+                          <scope>compile</scope>
+                      </dependency>
+                      <dependency>
+                          <groupId>io.micronaut</groupId>
+                          <artifactId>micronaut-validation</artifactId>
+                          <scope>compile</scope>
+                      </dependency>
+                      <dependency>
+                          <groupId>ch.qos.logback</groupId>
+                          <artifactId>logback-classic</artifactId>
+                          <scope>runtime</scope>
+                      </dependency>
+                  </dependencies>
+                  <build>
+                      <plugins>
+                          <plugin>
+                              <groupId>io.micronaut.build</groupId>
+                              <artifactId>micronaut-maven-plugin</artifactId>
+                          </plugin>
+                          <plugin>
+                              <groupId>org.apache.maven.plugins</groupId>
+                              <artifactId>maven-compiler-plugin</artifactId>
+                              <configuration>
+                                  <annotationProcessorPaths combine.children="append">
+                                      <path>
+                                          <groupId>io.micronaut</groupId>
+                                          <artifactId>micronaut-http-validation</artifactId>
+                                          <version>${micronaut.version}</version>
+                                      </path>
+                                      <path>
+                                          <groupId>io.micronaut</groupId>
+                                          <artifactId>micronaut-validation</artifactId>
+                                          <version>${micronaut.version}</version>
+                                      </path>
+                                  </annotationProcessorPaths>
+                                  <compilerArgs>
+                                      <arg>-Amicronaut.processing.group=com.example</arg>
+                                      <arg>-Amicronaut.processing.module=demo</arg>
+                                  </compilerArgs>
+                              </configuration>
+                          </plugin>
+                      </plugins>
+                  </build>
+              </project>
+              """.formatted(getLatestMN3Version()),
+              spec -> spec.after(actual -> assertThat(actual).containsPattern("<artifactId>micronaut-validation</artifactId>\\s*<version>3\\.\\d+\\.\\d+</version>").actual()))));
     }
 
     @Test
     void updateJavaCodeAndAddMissingMavenDependencies() {
         rewriteRun(
           mavenProject("project", srcMainJava(java(annotatedJavaxClass, annotatedJakartaClass)),
-          //language=xml
-          pomXml("""
-            <project>
-                <groupId>com.mycompany.app</groupId>
-                <artifactId>my-app</artifactId>
-                <version>1</version>
-                <parent>
-                    <groupId>io.micronaut</groupId>
-                    <artifactId>micronaut-parent</artifactId>
-                    <version>%s</version>
-                </parent>
-                <dependencies>
-                    <dependency>
-                        <groupId>io.micronaut</groupId>
-                        <artifactId>micronaut-http-client</artifactId>
-                        <scope>compile</scope>
-                    </dependency>
-                    <dependency>
-                        <groupId>io.micronaut</groupId>
-                        <artifactId>micronaut-http-server-netty</artifactId>
-                        <scope>compile</scope>
-                    </dependency>
-                    <dependency>
-                        <groupId>io.micronaut</groupId>
-                        <artifactId>micronaut-jackson-databind</artifactId>
-                        <scope>compile</scope>
-                    </dependency>
-                    <dependency>
-                        <groupId>ch.qos.logback</groupId>
-                        <artifactId>logback-classic</artifactId>
-                        <scope>runtime</scope>
-                    </dependency>
-                </dependencies>
-                <build>
-                    <plugins>
-                        <plugin>
-                            <groupId>io.micronaut.build</groupId>
-                            <artifactId>micronaut-maven-plugin</artifactId>
-                        </plugin>
-                        <plugin>
-                            <groupId>org.apache.maven.plugins</groupId>
-                            <artifactId>maven-compiler-plugin</artifactId>
-                            <configuration>
-                                <annotationProcessorPaths combine.children="append">
-                                    <path>
-                                        <groupId>io.micronaut</groupId>
-                                        <artifactId>micronaut-http-validation</artifactId>
-                                        <version>${micronaut.version}</version>
-                                    </path>
-                                </annotationProcessorPaths>
-                                <compilerArgs>
-                                    <arg>-Amicronaut.processing.group=com.example</arg>
-                                    <arg>-Amicronaut.processing.module=demo</arg>
-                                </compilerArgs>
-                            </configuration>
-                        </plugin>
-                    </plugins>
-                </build>
-            </project>
-            """.formatted(getLatestMN3Version()), """
-            <project>
-                <groupId>com.mycompany.app</groupId>
-                <artifactId>my-app</artifactId>
-                <version>1</version>
-                <parent>
-                    <groupId>io.micronaut.platform</groupId>
-                    <artifactId>micronaut-parent</artifactId>
-                    <version>%s</version>
-                </parent>
-                <dependencies>
-                    <dependency>
-                        <groupId>io.micronaut</groupId>
-                        <artifactId>micronaut-http-client</artifactId>
-                        <scope>compile</scope>
-                    </dependency>
-                    <dependency>
-                        <groupId>io.micronaut</groupId>
-                        <artifactId>micronaut-http-server-netty</artifactId>
-                        <scope>compile</scope>
-                    </dependency>
-                    <dependency>
-                        <groupId>io.micronaut</groupId>
-                        <artifactId>micronaut-jackson-databind</artifactId>
-                        <scope>compile</scope>
-                    </dependency>
-                    <dependency>
-                        <groupId>io.micronaut.validation</groupId>
-                        <artifactId>micronaut-validation</artifactId>
-                    </dependency>
-                    <dependency>
-                        <groupId>ch.qos.logback</groupId>
-                        <artifactId>logback-classic</artifactId>
-                        <scope>runtime</scope>
-                    </dependency>
-                </dependencies>
-                <build>
-                    <plugins>
-                        <plugin>
-                            <groupId>io.micronaut.maven</groupId>
-                            <artifactId>micronaut-maven-plugin</artifactId>
-                        </plugin>
-                        <plugin>
-                            <groupId>org.apache.maven.plugins</groupId>
-                            <artifactId>maven-compiler-plugin</artifactId>
-                            <configuration>
-                                <annotationProcessorPaths combine.children="append">
-                                    <path>
-                                        <groupId>io.micronaut</groupId>
-                                        <artifactId>micronaut-http-validation</artifactId>
-                                        <version>${micronaut.version}</version>
-                                    </path>
-                                    <path>
-                                        <groupId>io.micronaut.validation</groupId>
-                                        <artifactId>micronaut-validation-processor</artifactId>
-                                        <version>${micronaut.validation.version}</version>
-                                        <exclusions>
-                                            <exclusion>
-                                                <groupId>io.micronaut</groupId>
-                                                <artifactId>micronaut-inject</artifactId>
-                                            </exclusion>
-                                        </exclusions>
-                                    </path>
-                                </annotationProcessorPaths>
-                                <compilerArgs>
-                                    <arg>-Amicronaut.processing.group=com.example</arg>
-                                    <arg>-Amicronaut.processing.module=demo</arg>
-                                </compilerArgs>
-                            </configuration>
-                        </plugin>
-                    </plugins>
-                </build>
-            </project>
-            """.formatted(latestMicronautVersion))));
+            //language=xml
+            pomXml("""
+              <project>
+                  <groupId>com.mycompany.app</groupId>
+                  <artifactId>my-app</artifactId>
+                  <version>1</version>
+                  <parent>
+                      <groupId>io.micronaut</groupId>
+                      <artifactId>micronaut-parent</artifactId>
+                      <version>%s</version>
+                  </parent>
+                  <dependencies>
+                      <dependency>
+                          <groupId>io.micronaut</groupId>
+                          <artifactId>micronaut-http-client</artifactId>
+                          <scope>compile</scope>
+                      </dependency>
+                      <dependency>
+                          <groupId>io.micronaut</groupId>
+                          <artifactId>micronaut-http-server-netty</artifactId>
+                          <scope>compile</scope>
+                      </dependency>
+                      <dependency>
+                          <groupId>io.micronaut</groupId>
+                          <artifactId>micronaut-jackson-databind</artifactId>
+                          <scope>compile</scope>
+                      </dependency>
+                      <dependency>
+                          <groupId>ch.qos.logback</groupId>
+                          <artifactId>logback-classic</artifactId>
+                          <scope>runtime</scope>
+                      </dependency>
+                  </dependencies>
+                  <build>
+                      <plugins>
+                          <plugin>
+                              <groupId>io.micronaut.build</groupId>
+                              <artifactId>micronaut-maven-plugin</artifactId>
+                          </plugin>
+                          <plugin>
+                              <groupId>org.apache.maven.plugins</groupId>
+                              <artifactId>maven-compiler-plugin</artifactId>
+                              <configuration>
+                                  <annotationProcessorPaths combine.children="append">
+                                      <path>
+                                          <groupId>io.micronaut</groupId>
+                                          <artifactId>micronaut-http-validation</artifactId>
+                                          <version>${micronaut.version}</version>
+                                      </path>
+                                  </annotationProcessorPaths>
+                                  <compilerArgs>
+                                      <arg>-Amicronaut.processing.group=com.example</arg>
+                                      <arg>-Amicronaut.processing.module=demo</arg>
+                                  </compilerArgs>
+                              </configuration>
+                          </plugin>
+                      </plugins>
+                  </build>
+              </project>
+              """.formatted(getLatestMN3Version()), """
+              <project>
+                  <groupId>com.mycompany.app</groupId>
+                  <artifactId>my-app</artifactId>
+                  <version>1</version>
+                  <parent>
+                      <groupId>io.micronaut.platform</groupId>
+                      <artifactId>micronaut-parent</artifactId>
+                      <version>%s</version>
+                  </parent>
+                  <dependencies>
+                      <dependency>
+                          <groupId>io.micronaut</groupId>
+                          <artifactId>micronaut-http-client</artifactId>
+                          <scope>compile</scope>
+                      </dependency>
+                      <dependency>
+                          <groupId>io.micronaut</groupId>
+                          <artifactId>micronaut-http-server-netty</artifactId>
+                          <scope>compile</scope>
+                      </dependency>
+                      <dependency>
+                          <groupId>io.micronaut</groupId>
+                          <artifactId>micronaut-jackson-databind</artifactId>
+                          <scope>compile</scope>
+                      </dependency>
+                      <dependency>
+                          <groupId>io.micronaut.validation</groupId>
+                          <artifactId>micronaut-validation</artifactId>
+                      </dependency>
+                      <dependency>
+                          <groupId>ch.qos.logback</groupId>
+                          <artifactId>logback-classic</artifactId>
+                          <scope>runtime</scope>
+                      </dependency>
+                  </dependencies>
+                  <build>
+                      <plugins>
+                          <plugin>
+                              <groupId>io.micronaut.maven</groupId>
+                              <artifactId>micronaut-maven-plugin</artifactId>
+                          </plugin>
+                          <plugin>
+                              <groupId>org.apache.maven.plugins</groupId>
+                              <artifactId>maven-compiler-plugin</artifactId>
+                              <configuration>
+                                  <annotationProcessorPaths combine.children="append">
+                                      <path>
+                                          <groupId>io.micronaut</groupId>
+                                          <artifactId>micronaut-http-validation</artifactId>
+                                          <version>${micronaut.version}</version>
+                                      </path>
+                                      <path>
+                                          <groupId>io.micronaut.validation</groupId>
+                                          <artifactId>micronaut-validation-processor</artifactId>
+                                          <version>${micronaut.validation.version}</version>
+                                          <exclusions>
+                                              <exclusion>
+                                                  <groupId>io.micronaut</groupId>
+                                                  <artifactId>micronaut-inject</artifactId>
+                                              </exclusion>
+                                          </exclusions>
+                                      </path>
+                                  </annotationProcessorPaths>
+                                  <compilerArgs>
+                                      <arg>-Amicronaut.processing.group=com.example</arg>
+                                      <arg>-Amicronaut.processing.module=demo</arg>
+                                  </compilerArgs>
+                              </configuration>
+                          </plugin>
+                      </plugins>
+                  </build>
+              </project>
+              """.formatted(latestMicronautVersion))));
     }
 
     @Test

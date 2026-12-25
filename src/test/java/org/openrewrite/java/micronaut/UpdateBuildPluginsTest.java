@@ -42,44 +42,44 @@ class UpdateBuildPluginsTest extends Micronaut4RewriteTest {
         rewriteRun(spec -> spec.beforeRecipe(withToolingApi("8.14.5")), properties("micronautVersion=3.9.1", s -> s.path("gradle.properties")),
           //language=groovy
           buildGradle(
-                """
-            plugins {
-                id("com.github.johnrengelman.shadow") version "7.1.2"
-                id("io.micronaut.application") version "3.7.9"
-                id("io.micronaut.minimal.application") version "3.7.9"
-                id("io.micronaut.aot") version "3.7.9"
-                id("io.micronaut.component") version "3.7.9"
-                id("io.micronaut.crac") version "3.7.9"
-                id("io.micronaut.docker") version "3.7.9"
-                id("io.micronaut.graalvm") version "3.7.9"
-                id("io.micronaut.library") version "3.7.9"
-                id("io.micronaut.minimal.library") version "3.7.9"
-                id("io.micronaut.test-resources") version "3.5.1"
-            }
+            """
+              plugins {
+                  id("com.github.johnrengelman.shadow") version "7.1.2"
+                  id("io.micronaut.application") version "3.7.9"
+                  id("io.micronaut.minimal.application") version "3.7.9"
+                  id("io.micronaut.aot") version "3.7.9"
+                  id("io.micronaut.component") version "3.7.9"
+                  id("io.micronaut.crac") version "3.7.9"
+                  id("io.micronaut.docker") version "3.7.9"
+                  id("io.micronaut.graalvm") version "3.7.9"
+                  id("io.micronaut.library") version "3.7.9"
+                  id("io.micronaut.minimal.library") version "3.7.9"
+                  id("io.micronaut.test-resources") version "3.5.1"
+              }
 
-            repositories {
-                mavenCentral()
-            }
-            """,
-                """
-                plugins {
-                    id("com.github.johnrengelman.shadow") version "8.1.1"
-                    id("io.micronaut.application") version "%s"
-                    id("io.micronaut.minimal.application") version "%s"
-                    id("io.micronaut.aot") version "%s"
-                    id("io.micronaut.component") version "%s"
-                    id("io.micronaut.crac") version "%s"
-                    id("io.micronaut.docker") version "%s"
-                    id("io.micronaut.graalvm") version "%s"
-                    id("io.micronaut.library") version "%s"
-                    id("io.micronaut.minimal.library") version "%s"
-                    id("io.micronaut.test-resources") version "%s"
-                }
+              repositories {
+                  mavenCentral()
+              }
+              """,
+            """
+                  plugins {
+                      id("com.github.johnrengelman.shadow") version "8.1.1"
+                      id("io.micronaut.application") version "%s"
+                      id("io.micronaut.minimal.application") version "%s"
+                      id("io.micronaut.aot") version "%s"
+                      id("io.micronaut.component") version "%s"
+                      id("io.micronaut.crac") version "%s"
+                      id("io.micronaut.docker") version "%s"
+                      id("io.micronaut.graalvm") version "%s"
+                      id("io.micronaut.library") version "%s"
+                      id("io.micronaut.minimal.library") version "%s"
+                      id("io.micronaut.test-resources") version "%s"
+                  }
 
-                repositories {
-                    mavenCentral()
-                }
-            """.formatted(
+                  repositories {
+                      mavenCentral()
+                  }
+              """.formatted(
               latestApplicationPluginVersion,
               getLatestMN4PluginVersion("io.micronaut.minimal.application"),
               getLatestMN4PluginVersion("io.micronaut.aot"),

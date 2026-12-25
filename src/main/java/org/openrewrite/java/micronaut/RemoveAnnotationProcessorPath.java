@@ -32,13 +32,13 @@ import static org.openrewrite.xml.MapTagChildrenVisitor.mapTagChildren;
 public class RemoveAnnotationProcessorPath extends Recipe {
 
     @Option(displayName = "GroupId",
-            description = "The groupId to use.",
-            example = "corp.internal.openrewrite.recipe")
+      description = "The groupId to use.",
+      example = "corp.internal.openrewrite.recipe")
     String groupId;
 
     @Option(displayName = "ArtifactId",
-            description = "The artifactId to use.",
-            example = "my-new-annotation-processor")
+      description = "The artifactId to use.",
+      example = "my-new-annotation-processor")
     String artifactId;
 
     String displayName = "Remove Maven annotation processor path";
@@ -62,22 +62,22 @@ public class RemoveAnnotationProcessorPath extends Recipe {
 
             private Xml.Tag maybeUpdatePlugin(Xml.Tag plugin) {
                 return mapTagChildren(plugin,
-                        childTag -> "configuration".equals(childTag.getName()) ? maybeUpdateConfiguration(childTag) : childTag);
+                  childTag -> "configuration".equals(childTag.getName()) ? maybeUpdateConfiguration(childTag) : childTag);
             }
 
             private Xml.Tag maybeUpdateConfiguration(Xml.Tag configuration) {
                 return mapTagChildren(configuration,
-                        childTag -> "annotationProcessorPaths".equals(childTag.getName()) ? maybeUpdateAnnotationProcessorPaths(childTag) : childTag);
+                  childTag -> "annotationProcessorPaths".equals(childTag.getName()) ? maybeUpdateAnnotationProcessorPaths(childTag) : childTag);
             }
 
             private Xml.Tag maybeUpdateAnnotationProcessorPaths(Xml.Tag annotationProcessorPaths) {
                 return filterTagChildren(annotationProcessorPaths,
-                        childTag -> !("path".equals(childTag.getName()) && isPathMatch(childTag)));
+                  childTag -> !("path".equals(childTag.getName()) && isPathMatch(childTag)));
             }
 
             private boolean isPathMatch(Xml.Tag path) {
                 return groupId.equals(path.getChildValue("groupId").orElse(null)) &&
-                       artifactId.equals(path.getChildValue("artifactId").orElse(null));
+                  artifactId.equals(path.getChildValue("artifactId").orElse(null));
             }
         };
     }

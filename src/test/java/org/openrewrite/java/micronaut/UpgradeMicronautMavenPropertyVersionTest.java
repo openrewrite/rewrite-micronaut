@@ -29,7 +29,7 @@ class UpgradeMicronautMavenPropertyVersionTest extends MicronautRewriteTest {
 
         rewriteRun(spec -> spec.recipe(new UpgradeMicronautMavenPropertyVersion("2.x")),
           pomXml(
-                """
+            """
               <project>
                   <modelVersion>4.0.0</modelVersion>
                   <groupId>com.mycompany.app</groupId>
@@ -40,7 +40,7 @@ class UpgradeMicronautMavenPropertyVersionTest extends MicronautRewriteTest {
                   </properties>
               </project>
               """,
-                  """
+            """
                   <project>
                       <modelVersion>4.0.0</modelVersion>
                       <groupId>com.mycompany.app</groupId>
@@ -60,7 +60,7 @@ class UpgradeMicronautMavenPropertyVersionTest extends MicronautRewriteTest {
 
         rewriteRun(spec -> spec.recipe(new UpgradeMicronautMavenPropertyVersion("3.x")),
           pomXml(
-                """
+            """
               <project>
                   <modelVersion>4.0.0</modelVersion>
                   <groupId>com.mycompany.app</groupId>
@@ -71,7 +71,7 @@ class UpgradeMicronautMavenPropertyVersionTest extends MicronautRewriteTest {
                   </properties>
               </project>
               """,
-                  """
+            """
                   <project>
                       <modelVersion>4.0.0</modelVersion>
                       <groupId>com.mycompany.app</groupId>
@@ -92,7 +92,7 @@ class UpgradeMicronautMavenPropertyVersionTest extends MicronautRewriteTest {
         rewriteRun(
           spec -> spec.recipe(new UpgradeMicronautMavenPropertyVersion("4.x")),
           pomXml(
-                """
+            """
               <project>
                   <modelVersion>4.0.0</modelVersion>
                   <groupId>com.mycompany.app</groupId>
@@ -103,7 +103,7 @@ class UpgradeMicronautMavenPropertyVersionTest extends MicronautRewriteTest {
                   </properties>
               </project>
               """,
-                  """
+            """
                   <project>
                       <modelVersion>4.0.0</modelVersion>
                       <groupId>com.mycompany.app</groupId>

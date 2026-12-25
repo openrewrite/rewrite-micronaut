@@ -28,20 +28,20 @@ class ProviderImplementationsGenerateFactoriesTest implements RewriteTest {
     @Override
     public void defaults(RecipeSpec spec) {
         spec.parser(JavaParser.fromJavaVersion().classpathFromResources(new InMemoryExecutionContext(),
-              "micronaut-core-2.5.13",
-              "micronaut-inject-2.5.13",
-              "javax.inject-1",
-              "jakarta.inject-api-2.*")
-            .dependsOn(
-              //language=java
+          "micronaut-core-2.5.13",
+          "micronaut-inject-2.5.13",
+          "javax.inject-1",
+          "jakarta.inject-api-2.*")
+          .dependsOn(
+            //language=java
+            """
+              package abc;
+              public class A {}
+              public class AImpl extends A {}
               """
-                package abc;
-                public class A {}
-                public class AImpl extends A {}
-                """
-            )
           )
-          .recipe(new ProviderImplementationsToMicronautFactories());
+        )
+        .recipe(new ProviderImplementationsToMicronautFactories());
     }
 
     @DocumentExample

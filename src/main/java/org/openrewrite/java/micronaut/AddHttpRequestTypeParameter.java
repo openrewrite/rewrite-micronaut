@@ -34,24 +34,24 @@ public class AddHttpRequestTypeParameter extends Recipe {
 
     private static final String IO_MICRONAUT_HTTP_HTTP_REQUEST = "io.micronaut.http.HttpRequest";
     private static final List<String> CANDIDATE_INTERFACES = Arrays.asList(
-            "io.micronaut.security.authentication.AuthenticationProvider",
-            "io.micronaut.security.token.jwt.validator.GenericJwtClaimsValidator",
-            "io.micronaut.security.token.jwt.validator.JwtClaimsValidator",
-            "io.micronaut.security.oauth2.endpoint.endsession.response.EndSessionCallbackUrlBuilder",
-            "io.micronaut.security.oauth2.url.AbsoluteUrlBuilder",
-            "io.micronaut.security.oauth2.url.OauthRouteUrlBuilder",
-            "io.micronaut.security.endpoints.introspection.IntrospectionProcessor",
-            "io.micronaut.security.filters.AuthenticationFetcher",
-            "io.micronaut.security.token.reader.TokenReader",
-            "io.micronaut.security.token.reader.TokenResolver",
-            "io.micronaut.security.token.validator.TokenValidator");
+      "io.micronaut.security.authentication.AuthenticationProvider",
+      "io.micronaut.security.token.jwt.validator.GenericJwtClaimsValidator",
+      "io.micronaut.security.token.jwt.validator.JwtClaimsValidator",
+      "io.micronaut.security.oauth2.endpoint.endsession.response.EndSessionCallbackUrlBuilder",
+      "io.micronaut.security.oauth2.url.AbsoluteUrlBuilder",
+      "io.micronaut.security.oauth2.url.OauthRouteUrlBuilder",
+      "io.micronaut.security.endpoints.introspection.IntrospectionProcessor",
+      "io.micronaut.security.filters.AuthenticationFetcher",
+      "io.micronaut.security.token.reader.TokenReader",
+      "io.micronaut.security.token.reader.TokenResolver",
+      "io.micronaut.security.token.validator.TokenValidator");
 
     @Getter
     final String displayName = "Add `HttpRequest` type parameter for implemented interfaces";
 
     @Getter
     final String description = "Add an `HttpRequest` type parameter to a class `implements` statement for interfaces that have been " +
-            "generically parameterized where they previously specified `HttpRequest` explicitly.";
+      "generically parameterized where they previously specified `HttpRequest` explicitly.";
 
     @Override
     public TreeVisitor<?, ExecutionContext> getVisitor() {
@@ -72,9 +72,9 @@ public class AddHttpRequestTypeParameter extends Recipe {
                         J.ParameterizedType httpRequestParameterized = httpRequestType();
                         NameTree nameTree = new J.Identifier(Tree.randomId(), Space.EMPTY, Markers.EMPTY, emptyList(), fqInterfaceType.getClassName(), fqInterfaceType, null);
                         JavaType.Parameterized type = new JavaType.Parameterized(null, fqInterfaceType,
-                                singletonList(httpRequestParameterized.getType()));
+                          singletonList(httpRequestParameterized.getType()));
                         return new J.ParameterizedType(Tree.randomId(), interfaceType.getPrefix(), Markers.EMPTY, nameTree,
-                                JContainer.build(singletonList(JRightPadded.build(httpRequestParameterized))), type);
+                          JContainer.build(singletonList(JRightPadded.build(httpRequestParameterized))), type);
                     }
                     return interfaceType;
                 });
@@ -107,15 +107,15 @@ public class AddHttpRequestTypeParameter extends Recipe {
             private J.ParameterizedType httpRequestType() {
                 JavaType.FullyQualified rawType = JavaType.ShallowClass.build(IO_MICRONAUT_HTTP_HTTP_REQUEST);
                 JavaType.Parameterized type = new JavaType.Parameterized(null, rawType, singletonList(
-                        new JavaType.GenericTypeVariable(null, "?", JavaType.GenericTypeVariable.Variance.INVARIANT, emptyList())));
+                  new JavaType.GenericTypeVariable(null, "?", JavaType.GenericTypeVariable.Variance.INVARIANT, emptyList())));
                 J.Identifier name = new J.Identifier(Tree.randomId(), Space.EMPTY, Markers.EMPTY, emptyList(), "HttpRequest", rawType, null);
                 return new J.ParameterizedType(Tree.randomId(), Space.EMPTY, Markers.EMPTY, name,
-                        JContainer.build(singletonList(JRightPadded.build(new J.Wildcard(Tree.randomId(), Space.EMPTY, Markers.EMPTY, null, null)))), type);
+                  JContainer.build(singletonList(JRightPadded.build(new J.Wildcard(Tree.randomId(), Space.EMPTY, Markers.EMPTY, null, null)))), type);
             }
 
             private boolean matchesErasedSignature(JavaType.FullyQualified classType, JavaType.Method method, JavaType.Method candidate) {
                 if (!method.getName().equals(candidate.getName()) ||
-                    method.getParameterTypes().size() != candidate.getParameterTypes().size()) {
+                  method.getParameterTypes().size() != candidate.getParameterTypes().size()) {
                     return false;
                 }
                 for (int i = 0; i < method.getParameterTypes().size(); i++) {

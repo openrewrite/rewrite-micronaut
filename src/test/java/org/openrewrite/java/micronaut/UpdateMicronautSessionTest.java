@@ -78,9 +78,9 @@ class UpdateMicronautSessionTest extends Micronaut4RewriteTest {
         rewriteRun(
           // Micronaut 3.7's Gradle plugin applies a Shadow plugin that Gradle 9 no longer supports
           spec -> spec.recipeFromResources(
-              "org.openrewrite.java.micronaut.UpdateBuildToMicronaut4Version",
-              "org.openrewrite.java.micronaut.UpdateBuildPlugins",
-              "org.openrewrite.java.micronaut.UpdateMicronautSession")
+            "org.openrewrite.java.micronaut.UpdateBuildToMicronaut4Version",
+            "org.openrewrite.java.micronaut.UpdateBuildPlugins",
+            "org.openrewrite.java.micronaut.UpdateMicronautSession")
             .beforeRecipe(withToolingApi("8.14.5")),
           properties(
             "micronautVersion=" + getLatestMN3Version(),
@@ -121,8 +121,8 @@ class UpdateMicronautSessionTest extends Micronaut4RewriteTest {
     void addVersionToGradleDependencyWhenBuildDeclaresMicronaut3Bom() {
         rewriteRun(
           spec -> spec.recipeFromResources(
-              "org.openrewrite.java.micronaut.UpdateBuildToMicronaut4Version",
-              "org.openrewrite.java.micronaut.UpdateMicronautSession")
+            "org.openrewrite.java.micronaut.UpdateBuildToMicronaut4Version",
+            "org.openrewrite.java.micronaut.UpdateMicronautSession")
             .beforeRecipe(withToolingApi()),
           properties(
             "micronautVersion=" + getLatestMN3Version(),

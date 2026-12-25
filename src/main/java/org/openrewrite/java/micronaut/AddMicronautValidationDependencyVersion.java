@@ -43,7 +43,7 @@ public class AddMicronautValidationDependencyVersion extends ScanningRecipe<Set<
 
     @Getter
     final String description = "Supply a compatible version for unmanaged Gradle validation dependencies, " +
-            "reusing the validation version already in use when possible.";
+      "reusing the validation version already in use when possible.";
 
     transient MavenMetadataFailures metadataFailures = new MavenMetadataFailures(this);
 
@@ -80,29 +80,29 @@ public class AddMicronautValidationDependencyVersion extends ScanningRecipe<Set<
                 Set<String> localVersions = versionsIn(project);
                 Map<String, List<GroupArtifactVersion>> changes = new LinkedHashMap<>();
                 JavaSourceFile result = (JavaSourceFile) new GradleDependency.Matcher().groupId(GROUP)
-                        .<ExecutionContext>asVisitor((dependency, executionContext) -> {
-                            String artifact = dependency.getArtifactId();
-                            if (!"micronaut-validation".equals(artifact) && !"micronaut-validation-processor".equals(artifact) ||
-                                dependency.getDeclaredVersion() != null ||
-                                isManaged(project, dependency.getConfigurationName(), artifact, executionContext)) {
-                                return dependency.getTree();
-                            }
-                            String version = localVersions.size() == 1 ? localVersions.iterator().next() :
-                                    versions.size() == 1 ? versions.iterator().next() : null;
-                            try {
-                                if (version == null) {
-                                    version = selectVersion(project, dependency.getConfigurationName(), artifact, executionContext);
-                                }
-                            } catch (MavenDownloadingException e) {
-                                return e.warn(dependency.getTree());
-                            }
-                            if (version == null) {
-                                return dependency.getTree();
-                            }
-                            changes.computeIfAbsent(dependency.getConfigurationName(), k -> new ArrayList<>())
-                                    .add(new GroupArtifactVersion(GROUP, artifact, version));
-                            return dependency.withDeclaredVersion(version).getTree();
-                        }).visitNonNull(tree, ctx);
+                  .<ExecutionContext>asVisitor((dependency, executionContext) -> {
+                      String artifact = dependency.getArtifactId();
+                      if (!"micronaut-validation".equals(artifact) && !"micronaut-validation-processor".equals(artifact) ||
+                        dependency.getDeclaredVersion() != null ||
+                        isManaged(project, dependency.getConfigurationName(), artifact, executionContext)) {
+                          return dependency.getTree();
+                      }
+                      String version = localVersions.size() == 1 ? localVersions.iterator().next() :
+                        versions.size() == 1 ? versions.iterator().next() : null;
+                      try {
+                          if (version == null) {
+                              version = selectVersion(project, dependency.getConfigurationName(), artifact, executionContext);
+                          }
+                      } catch (MavenDownloadingException e) {
+                          return e.warn(dependency.getTree());
+                      }
+                      if (version == null) {
+                          return dependency.getTree();
+                      }
+                      changes.computeIfAbsent(dependency.getConfigurationName(), k -> new ArrayList<>())
+                        .add(new GroupArtifactVersion(GROUP, artifact, version));
+                      return dependency.withDeclaredVersion(version).getTree();
+                  }).visitNonNull(tree, ctx);
                 if (result != tree) {
                     GradleProject updated = project;
                     for (Map.Entry<String, List<GroupArtifactVersion>> change : changes.entrySet()) {
@@ -118,20 +118,20 @@ public class AddMicronautValidationDependencyVersion extends ScanningRecipe<Set<
     }
 
     private @Nullable String selectVersion(GradleProject project, String configuration, String artifact,
-                                           ExecutionContext ctx) throws MavenDownloadingException {
+      ExecutionContext ctx) throws MavenDownloadingException {
         boolean buildscript = "classpath".equals(configuration);
         List<MavenRepository> repositories = buildscript ?
-                project.getBuildscript().getMavenRepositories() : project.getMavenRepositories();
+          project.getBuildscript().getMavenRepositories() : project.getMavenRepositories();
         GradleDependencyConfiguration target = buildscript ?
-                project.getBuildscript().getConfiguration(configuration) : project.getConfiguration(configuration);
+          project.getBuildscript().getConfiguration(configuration) : project.getConfiguration(configuration);
         Dependency requested = target == null ? null : target.findRequestedDependency(GROUP, artifact);
 
         VersionSelector versions = VersionSelector.of("4.x", null, metadataFailures);
         MavenPomDownloader downloader = new MavenPomDownloader(ctx);
         // Another declaration in this configuration may already request a version
         return requested == null || requested.getVersion() == null ?
-                versions.select(new GroupArtifact(GROUP, artifact), null, downloader, repositories, ctx) :
-                versions.upgrade(new GroupArtifactVersion(GROUP, artifact, requested.getVersion()), downloader, repositories, ctx);
+          versions.select(new GroupArtifact(GROUP, artifact), null, downloader, repositories, ctx) :
+          versions.upgrade(new GroupArtifactVersion(GROUP, artifact, requested.getVersion()), downloader, repositories, ctx);
     }
 
     private static Set<String> versionsIn(GradleProject project) {
@@ -148,7 +148,7 @@ public class AddMicronautValidationDependencyVersion extends ScanningRecipe<Set<
 
     private static boolean isManaged(GradleProject project, String configuration, String artifact, ExecutionContext ctx) {
         if (project.getSpringDependencyManagementPlugin() != null &&
-            project.getSpringDependencyManagementPlugin().getManagedVersions().containsKey(GROUP + ":" + artifact)) {
+          project.getSpringDependencyManagementPlugin().getManagedVersions().containsKey(GROUP + ":" + artifact)) {
             return true;
         }
         GradleDependencyConfiguration target = project.getConfiguration(configuration);
@@ -169,11 +169,11 @@ public class AddMicronautValidationDependencyVersion extends ScanningRecipe<Set<
     }
 
     private static boolean isManaged(GradleProject project, GradleDependencyConfiguration configuration,
-                                     String artifact, ExecutionContext ctx) {
+      String artifact, ExecutionContext ctx) {
         if (configuration.isCanBeResolved()) {
             for (ResolvedDependency dependency : configuration.getDirectResolvedShallow()) {
                 if (GROUP.equals(dependency.getGroupId()) && artifact.equals(dependency.getArtifactId()) &&
-                    !dependency.getVersion().isEmpty()) {
+                  !dependency.getVersion().isEmpty()) {
                     return true;
                 }
             }
@@ -183,7 +183,7 @@ public class AddMicronautValidationDependencyVersion extends ScanningRecipe<Set<
         for (GradleDependencyConfiguration candidate : configurations) {
             for (GradleDependencyConstraint constraint : candidate.getConstraints()) {
                 if (GROUP.equals(constraint.getGroupId()) && artifact.equals(constraint.getArtifactId()) &&
-                    !constraint.approximateEffectiveVersion().isEmpty()) {
+                  !constraint.approximateEffectiveVersion().isEmpty()) {
                     return true;
                 }
             }

@@ -28,13 +28,13 @@ class FixDeprecatedExceptionHandlerConstructorsTest implements RewriteTest {
     @Override
     public void defaults(RecipeSpec spec) {
         spec.parser(JavaParser.fromJavaVersion().classpathFromResources(new InMemoryExecutionContext(),
-            "micronaut-core-2.5.13",
-            "micronaut-http-server-2.5.13",
-            "micronaut-http-server-netty-2.5.13",
-            "micronaut-http-2.5.13",
-            "micronaut-validation-2.5.13",
-            "jakarta.inject-api-2.*",
-            "validation-api-2.*"))
+          "micronaut-core-2.5.13",
+          "micronaut-http-server-2.5.13",
+          "micronaut-http-server-netty-2.5.13",
+          "micronaut-http-2.5.13",
+          "micronaut-validation-2.5.13",
+          "jakarta.inject-api-2.*",
+          "validation-api-2.*"))
           .recipe(new FixDeprecatedExceptionHandlerConstructors());
     }
 
@@ -109,34 +109,34 @@ class FixDeprecatedExceptionHandlerConstructorsTest implements RewriteTest {
     @Test
     void updatesErrorProcessorConstructor() {
         rewriteRun(java(
+          """
+            package abc;
+
+            import io.micronaut.http.server.exceptions.ConversionErrorHandler;
+
+            public class ApiClientValidationExceptionHandler extends ConversionErrorHandler {
+
+                public ApiClientValidationExceptionHandler() {
+                    super();
+                }
+            }
+            """,
+          """
+            package abc;
+
+            import io.micronaut.http.server.exceptions.ConversionErrorHandler;
+            import io.micronaut.http.server.exceptions.response.ErrorResponseProcessor;
+            import jakarta.inject.Inject;
+
+            public class ApiClientValidationExceptionHandler extends ConversionErrorHandler {
+
+                @Inject
+                public ApiClientValidationExceptionHandler(ErrorResponseProcessor errorResponseProcessor) {
+                    super(errorResponseProcessor);
+                }
+            }
             """
-              package abc;
-
-              import io.micronaut.http.server.exceptions.ConversionErrorHandler;
-
-              public class ApiClientValidationExceptionHandler extends ConversionErrorHandler {
-
-                  public ApiClientValidationExceptionHandler() {
-                      super();
-                  }
-              }
-              """,
-            """
-              package abc;
-
-              import io.micronaut.http.server.exceptions.ConversionErrorHandler;
-              import io.micronaut.http.server.exceptions.response.ErrorResponseProcessor;
-              import jakarta.inject.Inject;
-
-              public class ApiClientValidationExceptionHandler extends ConversionErrorHandler {
-
-                  @Inject
-                  public ApiClientValidationExceptionHandler(ErrorResponseProcessor errorResponseProcessor) {
-                      super(errorResponseProcessor);
-                  }
-              }
-              """
-          )
+        )
         );
     }
 

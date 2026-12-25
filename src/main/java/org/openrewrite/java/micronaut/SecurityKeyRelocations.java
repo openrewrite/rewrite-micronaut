@@ -28,13 +28,13 @@ import static java.util.Collections.unmodifiableList;
 final class SecurityKeyRelocations {
 
     static final List<String[]> KEY_MAPPINGS = unmodifiableList(Arrays.asList(
-            new String[]{"micronaut.security.token.jwt.generator.access-token.expiration", "micronaut.security.token.generator.access-token.expiration"},
-            new String[]{"micronaut.security.token.jwt.cookie.enabled", "micronaut.security.token.cookie.enabled"},
-            new String[]{"micronaut.security.token.jwt.cookie.cookie-max-age", "micronaut.security.token.cookie.cookie-max-age"},
-            new String[]{"micronaut.security.token.jwt.cookie.cookie-path", "micronaut.security.token.cookie.cookie-path"},
-            new String[]{"micronaut.security.token.jwt.cookie.cookie-domain", "micronaut.security.token.cookie.cookie-domain"},
-            new String[]{"micronaut.security.token.jwt.cookie.cookie-same-site", "micronaut.security.token.cookie.cookie-same-site"},
-            new String[]{"micronaut.security.token.jwt.bearer.enabled", "micronaut.security.token.bearer.enabled"}
+      new String[]{"micronaut.security.token.jwt.generator.access-token.expiration", "micronaut.security.token.generator.access-token.expiration"},
+      new String[]{"micronaut.security.token.jwt.cookie.enabled", "micronaut.security.token.cookie.enabled"},
+      new String[]{"micronaut.security.token.jwt.cookie.cookie-max-age", "micronaut.security.token.cookie.cookie-max-age"},
+      new String[]{"micronaut.security.token.jwt.cookie.cookie-path", "micronaut.security.token.cookie.cookie-path"},
+      new String[]{"micronaut.security.token.jwt.cookie.cookie-domain", "micronaut.security.token.cookie.cookie-domain"},
+      new String[]{"micronaut.security.token.jwt.cookie.cookie-same-site", "micronaut.security.token.cookie.cookie-same-site"},
+      new String[]{"micronaut.security.token.jwt.bearer.enabled", "micronaut.security.token.bearer.enabled"}
     ));
 
     private SecurityKeyRelocations() {

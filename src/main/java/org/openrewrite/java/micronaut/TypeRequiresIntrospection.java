@@ -142,10 +142,10 @@ public class TypeRequiresIntrospection extends ScanningRecipe<TypeRequiresIntros
             if (cd.getLeadingAnnotations().stream().noneMatch(INTROSPECTION_ANNOTATION_MATCHER::matches)) {
                 maybeAddImport(INTROSPECTED);
                 J.ClassDeclaration annotated = JavaTemplate.builder("@Introspected")
-                        .imports(INTROSPECTED)
-                        .javaParser(JavaParser.fromJavaVersion().dependsOn("package io.micronaut.core.annotation; public @interface Introspected {}"))
-                        .build()
-                        .apply(getCursor(), cd.getCoordinates().addAnnotation(Comparator.comparing(J.Annotation::getSimpleName)));
+                  .imports(INTROSPECTED)
+                  .javaParser(JavaParser.fromJavaVersion().dependsOn("package io.micronaut.core.annotation; public @interface Introspected {}"))
+                  .build()
+                  .apply(getCursor(), cd.getCoordinates().addAnnotation(Comparator.comparing(J.Annotation::getSimpleName)));
                 return maybeAutoFormat(classDecl, annotated, annotated.getName(), ctx, getCursor().getParentTreeCursor());
             }
             return cd;

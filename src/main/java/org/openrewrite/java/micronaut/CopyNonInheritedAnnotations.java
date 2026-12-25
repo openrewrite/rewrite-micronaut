@@ -37,67 +37,67 @@ import static java.util.stream.Collectors.toSet;
 public class CopyNonInheritedAnnotations extends ScanningRecipe<CopyNonInheritedAnnotations.Accumulator> {
 
     private static final Set<String> NON_INHERITED_ANNOTATION_TYPES = Stream.of(
-            "io.micronaut.aop.Around",
-            "io.micronaut.aop.AroundConstruct",
-            "io.micronaut.aop.InterceptorBean",
-            "io.micronaut.aop.InterceptorBinding",
-            "io.micronaut.aop.Introduction",
-            "io.micronaut.core.annotation.Creator",
-            "io.micronaut.core.annotation.Experimental",
-            "io.micronaut.core.annotation.Nullable",
-            "io.micronaut.core.annotation.NonNull",
-            "io.micronaut.core.annotation.Order",
-            "io.micronaut.core.annotation.ReflectiveAccess",
-            "io.micronaut.core.annotation.TypeHint",
-            "io.micronaut.core.version.annotation.Version",
-            "io.micronaut.context.annotation.AliasFor",
-            "io.micronaut.context.annotation.Any",
-            "io.micronaut.context.annotation.Bean",
-            "io.micronaut.context.annotation.ConfigurationBuilder",
-            "io.micronaut.context.annotation.ConfigurationInject",
-            "io.micronaut.context.annotation.ConfigurationProperties",
-            "io.micronaut.context.annotation.ConfigurationReader",
-            "io.micronaut.context.annotation.Context",
-            "io.micronaut.context.annotation.DefaultScope",
-            "io.micronaut.context.annotation.EachBean",
-            "io.micronaut.context.annotation.Factory",
-            "io.micronaut.context.annotation.NonBinding",
-            "io.micronaut.context.annotation.Parallel",
-            "io.micronaut.context.annotation.Parameter",
-            "io.micronaut.context.annotation.Primary",
-            "io.micronaut.context.annotation.Property",
-            "io.micronaut.context.annotation.PropertySource",
-            "io.micronaut.context.annotation.Prototype",
-            "io.micronaut.context.annotation.Replaces",
-            "io.micronaut.context.annotation.Requirements",
-            "io.micronaut.context.annotation.Requires",
-            "io.micronaut.context.annotation.Secondary",
-            "io.micronaut.context.annotation.Type",
-            "io.micronaut.context.annotation.Value",
-            "io.micronaut.context.annotation.Controller",
-            "io.micronaut.http.annotation.Filter",
-            "io.micronaut.http.annotation.FilterMatcher",
-            "io.micronaut.http.client.annotation.Client",
-            "io.micronaut.jackson.annotation.JacksonFeatures",
-            "io.micronaut.management.endpoint.annotation.EndPont",
-            "io.micronaut.management.health.indicator.annotation.Liveness",
-            "io.micronaut.management.health.indicator.annotation.Readiness",
-            "io.micronaut.messaging.annotation.MessageListener",
-            "io.micronaut.messaging.annotation.MessageProducer",
-            "io.micronaut.retry.annotation.CircuitBreaker",
-            "io.micronaut.retry.annotation.Fallback",
-            "io.micronaut.retry.annotation.Recoverable",
-            "io.micronaut.retry.annotation.Retryable",
-            "io.micronaut.runtime.context.scope.Refreshable",
-            "io.micronaut.runtime.context.scope.ScopedProxy",
-            "io.micronaut.runtime.context.scope.ThreadLocal",
-            "io.micronaut.runtime.http.scope.RequestScope",
-            "io.micronaut.scheduling.annotation.Async",
-            "io.micronaut.scheduling.annotation.ExecuteOn",
-            "io.micronaut.scheduling.annotation.Scheduled",
-            "io.micronaut.websocket.annotation.ClientWebSocket",
-            "io.micronaut.websocket.annotation.ServerWebSocket",
-            "io.micronaut.websocket.annotation.WebSocketComponent"
+      "io.micronaut.aop.Around",
+      "io.micronaut.aop.AroundConstruct",
+      "io.micronaut.aop.InterceptorBean",
+      "io.micronaut.aop.InterceptorBinding",
+      "io.micronaut.aop.Introduction",
+      "io.micronaut.core.annotation.Creator",
+      "io.micronaut.core.annotation.Experimental",
+      "io.micronaut.core.annotation.Nullable",
+      "io.micronaut.core.annotation.NonNull",
+      "io.micronaut.core.annotation.Order",
+      "io.micronaut.core.annotation.ReflectiveAccess",
+      "io.micronaut.core.annotation.TypeHint",
+      "io.micronaut.core.version.annotation.Version",
+      "io.micronaut.context.annotation.AliasFor",
+      "io.micronaut.context.annotation.Any",
+      "io.micronaut.context.annotation.Bean",
+      "io.micronaut.context.annotation.ConfigurationBuilder",
+      "io.micronaut.context.annotation.ConfigurationInject",
+      "io.micronaut.context.annotation.ConfigurationProperties",
+      "io.micronaut.context.annotation.ConfigurationReader",
+      "io.micronaut.context.annotation.Context",
+      "io.micronaut.context.annotation.DefaultScope",
+      "io.micronaut.context.annotation.EachBean",
+      "io.micronaut.context.annotation.Factory",
+      "io.micronaut.context.annotation.NonBinding",
+      "io.micronaut.context.annotation.Parallel",
+      "io.micronaut.context.annotation.Parameter",
+      "io.micronaut.context.annotation.Primary",
+      "io.micronaut.context.annotation.Property",
+      "io.micronaut.context.annotation.PropertySource",
+      "io.micronaut.context.annotation.Prototype",
+      "io.micronaut.context.annotation.Replaces",
+      "io.micronaut.context.annotation.Requirements",
+      "io.micronaut.context.annotation.Requires",
+      "io.micronaut.context.annotation.Secondary",
+      "io.micronaut.context.annotation.Type",
+      "io.micronaut.context.annotation.Value",
+      "io.micronaut.context.annotation.Controller",
+      "io.micronaut.http.annotation.Filter",
+      "io.micronaut.http.annotation.FilterMatcher",
+      "io.micronaut.http.client.annotation.Client",
+      "io.micronaut.jackson.annotation.JacksonFeatures",
+      "io.micronaut.management.endpoint.annotation.EndPont",
+      "io.micronaut.management.health.indicator.annotation.Liveness",
+      "io.micronaut.management.health.indicator.annotation.Readiness",
+      "io.micronaut.messaging.annotation.MessageListener",
+      "io.micronaut.messaging.annotation.MessageProducer",
+      "io.micronaut.retry.annotation.CircuitBreaker",
+      "io.micronaut.retry.annotation.Fallback",
+      "io.micronaut.retry.annotation.Recoverable",
+      "io.micronaut.retry.annotation.Retryable",
+      "io.micronaut.runtime.context.scope.Refreshable",
+      "io.micronaut.runtime.context.scope.ScopedProxy",
+      "io.micronaut.runtime.context.scope.ThreadLocal",
+      "io.micronaut.runtime.http.scope.RequestScope",
+      "io.micronaut.scheduling.annotation.Async",
+      "io.micronaut.scheduling.annotation.ExecuteOn",
+      "io.micronaut.scheduling.annotation.Scheduled",
+      "io.micronaut.websocket.annotation.ClientWebSocket",
+      "io.micronaut.websocket.annotation.ServerWebSocket",
+      "io.micronaut.websocket.annotation.WebSocketComponent"
     ).collect(toSet());
 
     @Getter
@@ -123,7 +123,7 @@ public class CopyNonInheritedAnnotations extends ScanningRecipe<CopyNonInherited
                         JavaType.FullyQualified annoFq = TypeUtils.asFullyQualified(annotation.getType());
                         if (annoFq != null && NON_INHERITED_ANNOTATION_TYPES.stream().anyMatch(fqn -> fqn.equals(annoFq.getFullyQualifiedName()))) {
                             acc.parentAnnotationsByType.computeIfAbsent(classFqn, v -> new ArrayList<>())
-                                    .add(ParentAnnotation.of(annotation, annoFq.getFullyQualifiedName(), getCursor()));
+                              .add(ParentAnnotation.of(annotation, annoFq.getFullyQualifiedName(), getCursor()));
                         }
                     }
                 }
@@ -231,13 +231,13 @@ public class CopyNonInheritedAnnotations extends ScanningRecipe<CopyNonInherited
                 @Override
                 public J preVisit(J tree, List<NodeType> nodeTypes) {
                     nodeTypes.add(new NodeType(tree.getClass(), tree.getMarkers(), type(tree),
-                            tree instanceof J.Identifier ? ((J.Identifier) tree).getFieldType() : null));
+                      tree instanceof J.Identifier ? ((J.Identifier) tree).getFieldType() : null));
                     return tree;
                 }
             }.reduce(annotation, new ArrayList<>());
             // printed without markers, which a search result would otherwise turn into a comment when parsed again
             String source = annotation.withPrefix(Space.EMPTY)
-                    .print(parent, new PrintOutputCapture<>(0, PrintOutputCapture.MarkerPrinter.SANITIZED));
+              .print(parent, new PrintOutputCapture<>(0, PrintOutputCapture.MarkerPrinter.SANITIZED));
             return new ParentAnnotation(fullyQualifiedName, annotation.getPrefix(), source, nodeTypes);
         }
 
@@ -247,10 +247,10 @@ public class CopyNonInheritedAnnotations extends ScanningRecipe<CopyNonInherited
          */
         J.@Nullable Annotation copy(JavaParser parser) {
             SourceFile stub = parser.reset().parse(new InMemoryExecutionContext(), source + "\nclass Stub {\n}")
-                    .findFirst()
-                    .orElse(null);
+              .findFirst()
+              .orElse(null);
             if (!(stub instanceof J.CompilationUnit) || ((J.CompilationUnit) stub).getClasses().size() != 1 ||
-                ((J.CompilationUnit) stub).getClasses().get(0).getLeadingAnnotations().size() != 1) {
+              ((J.CompilationUnit) stub).getClasses().get(0).getLeadingAnnotations().size() != 1) {
                 return null;
             }
             Iterator<NodeType> kept = nodeTypes.iterator();
@@ -263,7 +263,7 @@ public class CopyNonInheritedAnnotations extends ScanningRecipe<CopyNonInherited
                         if (nodeType.getTreeClass() == tree.getClass()) {
                             J j = withType(tree.withMarkers(nodeType.getMarkers()), nodeType.getType());
                             return j instanceof J.Identifier ?
-                                    ((J.Identifier) j).withFieldType(nodeType.getFieldType()) : j;
+                              ((J.Identifier) j).withFieldType(nodeType.getFieldType()) : j;
                         }
                     }
                     sameShape.set(false);
@@ -276,12 +276,12 @@ public class CopyNonInheritedAnnotations extends ScanningRecipe<CopyNonInherited
         // a method call's type is its method type, which withType can't change
         private static @Nullable JavaType type(J tree) {
             return tree instanceof MethodCall ? ((MethodCall) tree).getMethodType() :
-                    tree instanceof TypedTree ? ((TypedTree) tree).getType() : null;
+              tree instanceof TypedTree ? ((TypedTree) tree).getType() : null;
         }
 
         private static J withType(J tree, @Nullable JavaType type) {
             return tree instanceof MethodCall ? ((MethodCall) tree).withMethodType((JavaType.Method) type) :
-                    tree instanceof TypedTree ? ((TypedTree) tree).withType(type) : tree;
+              tree instanceof TypedTree ? ((TypedTree) tree).withType(type) : tree;
         }
     }
 
