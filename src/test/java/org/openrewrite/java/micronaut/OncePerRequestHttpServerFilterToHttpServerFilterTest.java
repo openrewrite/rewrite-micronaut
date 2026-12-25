@@ -28,10 +28,10 @@ class OncePerRequestHttpServerFilterToHttpServerFilterTest implements RewriteTes
     @Override
     public void defaults(RecipeSpec spec) {
         spec.parser(JavaParser.fromJavaVersion().classpathFromResources(new InMemoryExecutionContext(),
-            "micronaut-http-2.5.13",
-            "micronaut-core-2.5.13",
-            "reactive-streams",
-            "reactor-core"))
+          "micronaut-http-2.5.13",
+          "micronaut-core-2.5.13",
+          "reactive-streams",
+          "reactor-core"))
           .recipe(new OncePerRequestHttpServerFilterToHttpServerFilter());
     }
 

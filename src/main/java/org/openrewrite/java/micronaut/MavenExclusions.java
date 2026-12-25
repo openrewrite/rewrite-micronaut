@@ -34,8 +34,8 @@ public class MavenExclusions {
                 throw new IllegalStateException("Expected an exclusion in the form of groupId:artifactId but was '" + exclusion + "'");
             }
             exclusionContent.append("<groupId>").append(exclusionParts[0]).append("</groupId>\n")
-                    .append("<artifactId>").append(exclusionParts[1]).append("</artifactId>\n")
-                    .append("</exclusion>\n");
+              .append("<artifactId>").append(exclusionParts[1]).append("</artifactId>\n")
+              .append("</exclusion>\n");
             return exclusionContent.toString();
         }).collect(joining());
     }

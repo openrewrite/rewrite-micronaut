@@ -85,7 +85,7 @@ public class AddSnakeYamlDependencyIfNeeded extends ScanningRecipe<AddSnakeYamlD
             @Override
             public @Nullable Tree visit(@Nullable Tree tree, ExecutionContext ctx) {
                 if (tree instanceof SourceFile && projectsUsingYaml.contains(
-                        ((SourceFile) tree).getSourcePath().toAbsolutePath().normalize().getParent())) {
+                  ((SourceFile) tree).getSourcePath().toAbsolutePath().normalize().getParent())) {
                     return SearchResult.found(tree);
                 }
                 return tree;
@@ -95,8 +95,8 @@ public class AddSnakeYamlDependencyIfNeeded extends ScanningRecipe<AddSnakeYamlD
 
     private static AddDependency addDependencyRecipe() {
         return new AddDependency(
-                "org.yaml", "snakeyaml", null, null, null,
-                null, null, null, "runtimeOnly", "runtime", null, null, null, null);
+          "org.yaml", "snakeyaml", null, null, null,
+          null, null, null, "runtimeOnly", "runtime", null, null, null, null);
     }
 
     @AllArgsConstructor

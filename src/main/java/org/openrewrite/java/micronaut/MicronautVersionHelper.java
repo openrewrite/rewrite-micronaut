@@ -50,7 +50,7 @@ public final class MicronautVersionHelper {
         String groupId = "4".equals(Semver.majorVersion(versionPattern)) ? V4_GROUP_ID : GROUP_ID;
 
         MavenMetadata mavenMetadata = new MavenPomDownloader(emptyMap(), ctx)
-                .downloadMetadata(new GroupArtifact(groupId, ARTIFACT_ID), null, emptyList());
+          .downloadMetadata(new GroupArtifact(groupId, ARTIFACT_ID), null, emptyList());
 
         Collection<String> availableVersions = new ArrayList<>();
         for (String v : mavenMetadata.getVersioning().getVersions()) {
@@ -60,16 +60,16 @@ public final class MicronautVersionHelper {
         }
 
         return availableVersions.stream()
-                .filter(v -> LATEST_RELEASE.compare(null, currentVersion, v) < 0)
-                .max(LATEST_RELEASE);
+          .filter(v -> LATEST_RELEASE.compare(null, currentVersion, v) < 0)
+          .max(LATEST_RELEASE);
     }
 
     public static Optional<String> getNewerGradlePluginVersion(String pluginId, String versionPattern, String currentVersion, ExecutionContext ctx) throws MavenDownloadingException {
         MavenRepository gradlePluginsRepo = new MavenRepository("gradle-plugins", "https://plugins.gradle.org/m2/", "true", "false", true, null, null, null, true);
         return Optional.ofNullable(VersionSelector.of(versionPattern, null, null).withExactAsGiven(true)
-                .upgrade(new GroupArtifactVersion(pluginId, pluginId + ".gradle.plugin", currentVersion),
-                        new MavenPomDownloader(ctx),
-                        singletonList(gradlePluginsRepo),
-                        ctx));
+          .upgrade(new GroupArtifactVersion(pluginId, pluginId + ".gradle.plugin", currentVersion),
+            new MavenPomDownloader(ctx),
+            singletonList(gradlePluginsRepo),
+            ctx));
     }
 }

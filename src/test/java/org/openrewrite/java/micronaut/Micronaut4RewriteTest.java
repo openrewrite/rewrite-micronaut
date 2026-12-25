@@ -37,6 +37,6 @@ public abstract class Micronaut4RewriteTest extends MicronautRewriteTest {
 
     @BeforeEach
     void initGradleProperties() {
-       gradleProperties = properties("micronautVersion=" + latestMicronautVersion, s -> s.path("gradle.properties"));
+        gradleProperties = properties("micronautVersion=" + latestMicronautVersion, s -> s.path("gradle.properties"));
     }
 }

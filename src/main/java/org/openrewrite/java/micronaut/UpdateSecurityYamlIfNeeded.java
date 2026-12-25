@@ -31,8 +31,8 @@ public class UpdateSecurityYamlIfNeeded extends Recipe {
     private static final String FILE_MATCHER = "**/{application,application-*,bootstrap,bootstrap-*}.{yml,yaml}";
 
     private static final List<String> RELOCATED_KEY_PATHS = SecurityKeyRelocations.KEY_MAPPINGS.stream()
-            .map(mapping -> "$." + mapping[1])
-            .collect(toList());
+      .map(mapping -> "$." + mapping[1])
+      .collect(toList());
 
     @Getter
     final String displayName = "Update relocated Micronaut Security config yaml keys";
@@ -48,10 +48,10 @@ public class UpdateSecurityYamlIfNeeded extends Recipe {
                 Yaml.Documents docs = documents;
                 for (String[] mapping : SecurityKeyRelocations.KEY_MAPPINGS) {
                     docs = (Yaml.Documents) new ChangePropertyKey(mapping[0], mapping[1], null, null, null)
-                            .getVisitor().visitNonNull(docs, ctx);
+                      .getVisitor().visitNonNull(docs, ctx);
                     // Unfold eagerly so that the next relocated key nests into the mapping created here
                     docs = (Yaml.Documents) new UnfoldProperties(null, RELOCATED_KEY_PATHS)
-                            .getVisitor().visitNonNull(docs, ctx);
+                      .getVisitor().visitNonNull(docs, ctx);
                 }
                 return docs;
             }

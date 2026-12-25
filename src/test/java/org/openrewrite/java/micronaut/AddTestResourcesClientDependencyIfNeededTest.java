@@ -29,7 +29,7 @@ class AddTestResourcesClientDependencyIfNeededTest extends Micronaut4RewriteTest
     @Override
     public void defaults(RecipeSpec spec) {
         spec.parser(JavaParser.fromJavaVersion().classpathFromResources(new InMemoryExecutionContext(),
-            "micronaut-context-4.*", "micronaut-inject-4.*"))
+          "micronaut-context-4.*", "micronaut-inject-4.*"))
           .recipe(new AddTestResourcesClientDependencyIfNeeded());
     }
 
@@ -50,21 +50,21 @@ class AddTestResourcesClientDependencyIfNeededTest extends Micronaut4RewriteTest
         rewriteRun(mavenProject("project", srcMainJava(java(micronautApplication)),
           //language=xml
           pomXml("""
-              <project>
-                  <groupId>com.mycompany.app</groupId>
-                  <artifactId>my-app</artifactId>
-                  <version>1</version>
-                  <parent>
-                      <groupId>io.micronaut.platform</groupId>
-                      <artifactId>micronaut-parent</artifactId>
-                      <version>%1$s</version>
-                  </parent>
-                  <properties>
-                      <micronaut.version>%1$s</micronaut.version>
-                      <micronaut.test.resources.enabled>true</micronaut.test.resources.enabled>
-                  </properties>
-              </project>
-              """.formatted(latestMicronautVersion),
+            <project>
+                <groupId>com.mycompany.app</groupId>
+                <artifactId>my-app</artifactId>
+                <version>1</version>
+                <parent>
+                    <groupId>io.micronaut.platform</groupId>
+                    <artifactId>micronaut-parent</artifactId>
+                    <version>%1$s</version>
+                </parent>
+                <properties>
+                    <micronaut.version>%1$s</micronaut.version>
+                    <micronaut.test.resources.enabled>true</micronaut.test.resources.enabled>
+                </properties>
+            </project>
+            """.formatted(latestMicronautVersion),
             """
               <project>
                   <groupId>com.mycompany.app</groupId>

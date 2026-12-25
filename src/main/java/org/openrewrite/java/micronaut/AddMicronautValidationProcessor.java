@@ -48,7 +48,7 @@ public class AddMicronautValidationProcessor extends ScanningRecipe<Map<String, 
                 if (tree instanceof JavaSourceFile && isSource((JavaSourceFile) tree)) {
                     JavaSourceFile source = (JavaSourceFile) tree;
                     String sourceSet = source.getMarkers().findFirst(JavaSourceSet.class)
-                            .map(JavaSourceSet::getName).orElse("main");
+                      .map(JavaSourceSet::getName).orElse("main");
                     String configuration = processorConfiguration(source, sourceSet);
                     AddDependency recipe = dependency(configuration);
                     recipe.getScanner(acc.computeIfAbsent(configuration, k -> recipe.getInitialValue(ctx))).visit(tree, ctx);
@@ -76,11 +76,11 @@ public class AddMicronautValidationProcessor extends ScanningRecipe<Map<String, 
         String path = source.getSourcePath().toString();
         if (path.endsWith(".kt")) {
             return "main".equals(sourceSet) ? "kapt" :
-                    "kapt" + Character.toUpperCase(sourceSet.charAt(0)) + sourceSet.substring(1);
+              "kapt" + Character.toUpperCase(sourceSet.charAt(0)) + sourceSet.substring(1);
         }
         String configuration = path.endsWith(".groovy") ? "compileOnly" : "annotationProcessor";
         return "main".equals(sourceSet) ? configuration :
-                sourceSet + Character.toUpperCase(configuration.charAt(0)) + configuration.substring(1);
+          sourceSet + Character.toUpperCase(configuration.charAt(0)) + configuration.substring(1);
     }
 
     private static boolean isSource(JavaSourceFile source) {
@@ -90,6 +90,6 @@ public class AddMicronautValidationProcessor extends ScanningRecipe<Map<String, 
 
     private static AddDependency dependency(String configuration) {
         return new AddDependency("io.micronaut.validation", "micronaut-validation-processor", null, null,
-                configuration, "*.validation.constraints.*", null, null, null, null);
+          configuration, "*.validation.constraints.*", null, null, null, null);
     }
 }

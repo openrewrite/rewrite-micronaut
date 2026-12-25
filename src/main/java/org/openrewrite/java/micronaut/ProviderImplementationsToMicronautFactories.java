@@ -33,17 +33,17 @@ import static java.util.stream.Collectors.toList;
 public class ProviderImplementationsToMicronautFactories extends Recipe {
 
     private static final List<AnnotationMatcher> BEAN_ANNOTATION_MATCHERS = Stream.concat(
-            Stream.of("io.micronaut.context.annotation.Bean",
-                    "io.micronaut.context.annotation.Context",
-                    "io.micronaut.context.annotation.Prototype",
-                    "io.micronaut.context.annotation.Infrastructure",
-                    "io.micronaut.runtime.context.scope.Refreshable",
-                    "io.micronaut.runtime.context.scope.ThreadLocal",
-                    "io.micronaut.runtime.http.scope.RequestScope")
-                    .map(it -> new AnnotationMatcher("@" + it)),
-            Stream.of("@javax.inject", "@jakarta.inject")
-                    .map(it -> new AnnotationMatcher(it + ".Singleton")))
-            .map(AnnotationMatcher.class::cast).collect(toList());
+      Stream.of("io.micronaut.context.annotation.Bean",
+        "io.micronaut.context.annotation.Context",
+        "io.micronaut.context.annotation.Prototype",
+        "io.micronaut.context.annotation.Infrastructure",
+        "io.micronaut.runtime.context.scope.Refreshable",
+        "io.micronaut.runtime.context.scope.ThreadLocal",
+        "io.micronaut.runtime.http.scope.RequestScope")
+        .map(it -> new AnnotationMatcher("@" + it)),
+      Stream.of("@javax.inject", "@jakarta.inject")
+        .map(it -> new AnnotationMatcher(it + ".Singleton")))
+      .map(AnnotationMatcher.class::cast).collect(toList());
 
     @Getter
     final String displayName = "`Provider` implementation beans to Micronaut `@Factory`";
@@ -54,13 +54,13 @@ public class ProviderImplementationsToMicronautFactories extends Recipe {
     @Override
     public TreeVisitor<?, ExecutionContext> getVisitor() {
         return Preconditions.check(Preconditions.or(
-                new UsesType<>("javax.inject.Provider", false),
-                new UsesType<>("jakarta.inject.Provider", false)
+          new UsesType<>("javax.inject.Provider", false),
+          new UsesType<>("jakarta.inject.Provider", false)
         ), new JavaIsoVisitor<ExecutionContext>() {
             @Override
             public J.CompilationUnit visitCompilationUnit(J.CompilationUnit cu, ExecutionContext ctx) {
                 if (cu.getClasses().stream().anyMatch(cd -> isProvider(cd) && cd.getLeadingAnnotations().stream()
-                        .anyMatch(ProviderImplementationsToMicronautFactories::isBeanAnnotation))) {
+                  .anyMatch(ProviderImplementationsToMicronautFactories::isBeanAnnotation))) {
                     doAfterVisit(new ProviderImplementationsGenerateFactoriesVisitor());
                 }
                 return cu;
@@ -74,16 +74,16 @@ public class ProviderImplementationsToMicronautFactories extends Recipe {
 
     private static boolean isProvider(J.ClassDeclaration classDecl) {
         return classDecl.getType() != null && classDecl.getImplements() != null &&
-                (classDecl.getImplements().stream().anyMatch(impl -> TypeUtils.isOfClassType(impl.getType(), "javax.inject.Provider")) ||
-                classDecl.getImplements().stream().anyMatch(impl -> TypeUtils.isOfClassType(impl.getType(), "jakarta.inject.Provider")));
+          (classDecl.getImplements().stream().anyMatch(impl -> TypeUtils.isOfClassType(impl.getType(), "javax.inject.Provider")) ||
+            classDecl.getImplements().stream().anyMatch(impl -> TypeUtils.isOfClassType(impl.getType(), "jakarta.inject.Provider")));
     }
 
     private static class ProviderImplementationsGenerateFactoriesVisitor extends JavaIsoVisitor<ExecutionContext> {
         @Override
         public J.ClassDeclaration visitClassDeclaration(J.ClassDeclaration classDecl, ExecutionContext ctx) {
             List<J.Annotation> beanAnnotations = classDecl.getLeadingAnnotations().stream()
-                    .filter(ProviderImplementationsToMicronautFactories::isBeanAnnotation)
-                    .collect(toList());
+              .filter(ProviderImplementationsToMicronautFactories::isBeanAnnotation)
+              .collect(toList());
             if (classDecl.getType() == null || !isProvider(classDecl) || beanAnnotations.isEmpty()) {
                 return classDecl;
             }
@@ -95,12 +95,12 @@ public class ProviderImplementationsToMicronautFactories extends Recipe {
               !isBeanAnnotation(anno)));
 
             cd = JavaTemplate.builder("@Factory")
-                    .imports("io.micronaut.context.annotation.Factory")
-                    .javaParser(JavaParser.fromJavaVersion()
-                            .dependsOn("package io.micronaut.context.annotation; public @interface Factory {}"))
-                    .build()
-                    .apply(new Cursor(getCursor().getParent(), cd),
-                            cd.getCoordinates().addAnnotation(Comparator.comparing(J.Annotation::getSimpleName)));
+              .imports("io.micronaut.context.annotation.Factory")
+              .javaParser(JavaParser.fromJavaVersion()
+                .dependsOn("package io.micronaut.context.annotation; public @interface Factory {}"))
+              .build()
+              .apply(new Cursor(getCursor().getParent(), cd),
+                cd.getCoordinates().addAnnotation(Comparator.comparing(J.Annotation::getSimpleName)));
             maybeAddImport("io.micronaut.context.annotation.Factory");
             return cd;
         }

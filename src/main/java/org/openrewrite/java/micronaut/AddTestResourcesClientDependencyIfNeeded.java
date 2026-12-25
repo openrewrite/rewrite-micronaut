@@ -51,7 +51,7 @@ public class AddTestResourcesClientDependencyIfNeeded extends Recipe {
             }
         };
         AddDependency addDependency = new AddDependency("io.micronaut.testresources", "micronaut-test-resources-client", "LATEST",
-                null, "provided", null, null, null, null, null, null, null);
+          null, "provided", null, null, null, null, null, null, null);
         return Preconditions.check(resourcesEnabled, addDependency.getVisitor());
     }
 }

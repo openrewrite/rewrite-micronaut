@@ -41,8 +41,8 @@ public class UpgradeMicronautGradlePropertiesVersion extends ScanningRecipe<Map<
     private static final String FILE_MATCHER = "**/gradle.properties";
 
     @Option(displayName = "New version",
-            description = "An exact version number, or node-style semver selector used to select the version number.",
-            example = "4.x")
+      description = "An exact version number, or node-style semver selector used to select the version number.",
+      example = "4.x")
     String newVersion;
 
     @Override
@@ -79,8 +79,8 @@ public class UpgradeMicronautGradlePropertiesVersion extends ScanningRecipe<Map<
                     String currentVersion = entry.getValue().getText();
                     try {
                         MicronautVersionHelper.getNewerVersion(newVersion, currentVersion, ctx).ifPresent(latestVersion ->
-                                upgrades.put(directoryOf(getCursor().firstEnclosingOrThrow(Properties.File.class)),
-                                        new Upgrade(currentVersion, latestVersion)));
+                          upgrades.put(directoryOf(getCursor().firstEnclosingOrThrow(Properties.File.class)),
+                            new Upgrade(currentVersion, latestVersion)));
                     } catch (MavenDownloadingException ignored) {
                         // The edit looks the version up again, and warns on the entry
                     }
@@ -93,7 +93,7 @@ public class UpgradeMicronautGradlePropertiesVersion extends ScanningRecipe<Map<
     @Override
     public TreeVisitor<?, ExecutionContext> getVisitor(Map<Path, Upgrade> upgrades) {
         TreeVisitor<?, ExecutionContext> changeProperty =
-                Preconditions.check(new FindSourceFiles(FILE_MATCHER), new ChangePropertyValueVisitor(newVersion));
+          Preconditions.check(new FindSourceFiles(FILE_MATCHER), new ChangePropertyValueVisitor(newVersion));
         return new TreeVisitor<Tree, ExecutionContext>() {
             @Override
             public @Nullable Tree visit(@Nullable Tree tree, ExecutionContext ctx) {
@@ -141,17 +141,17 @@ public class UpgradeMicronautGradlePropertiesVersion extends ScanningRecipe<Map<
             return project;
         }
         GroupArtifactVersion to = Integer.parseInt(Semver.majorVersion(upgrade.getTo())) < 4 ?
-                new GroupArtifactVersion("io.micronaut", "micronaut-bom", upgrade.getTo()) :
-                new GroupArtifactVersion("io.micronaut.platform", "micronaut-platform", upgrade.getTo());
+          new GroupArtifactVersion("io.micronaut", "micronaut-bom", upgrade.getTo()) :
+          new GroupArtifactVersion("io.micronaut.platform", "micronaut-platform", upgrade.getTo());
         return project.mapConfigurations(configuration -> configuration.mapDependencies(
-                requested -> isMicronautPlatform(requested.getGav()) && upgrade.getFrom().equals(requested.getVersion()) ?
-                        requested.withGav(to) : requested,
-                project.getMavenRepositories(), ctx), ctx);
+          requested -> isMicronautPlatform(requested.getGav()) && upgrade.getFrom().equals(requested.getVersion()) ?
+            requested.withGav(to) : requested,
+          project.getMavenRepositories(), ctx), ctx);
     }
 
     private static boolean isMicronautPlatform(GroupArtifactVersion gav) {
         return "io.micronaut".equals(gav.getGroupId()) && "micronaut-bom".equals(gav.getArtifactId()) ||
-               "io.micronaut.platform".equals(gav.getGroupId()) && "micronaut-platform".equals(gav.getArtifactId());
+          "io.micronaut.platform".equals(gav.getGroupId()) && "micronaut-platform".equals(gav.getArtifactId());
     }
 
     @RequiredArgsConstructor

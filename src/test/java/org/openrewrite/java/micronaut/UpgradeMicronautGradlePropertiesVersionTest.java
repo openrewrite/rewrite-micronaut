@@ -34,7 +34,7 @@ class UpgradeMicronautGradlePropertiesVersionTest extends MicronautRewriteTest {
         rewriteRun(spec -> spec.recipe(new UpgradeMicronautGradlePropertiesVersion("2.x")),
           properties(
             "micronautVersion=2.0.3",
-                  "micronautVersion=%s".formatted(latestMicronautVersion),
+            "micronautVersion=%s".formatted(latestMicronautVersion),
             source -> source.path("gradle.properties")
           )
         );
@@ -48,7 +48,7 @@ class UpgradeMicronautGradlePropertiesVersionTest extends MicronautRewriteTest {
           spec -> spec.recipe(new UpgradeMicronautGradlePropertiesVersion("3.x")),
           properties(
             "micronautVersion=2.0.3",
-                  "micronautVersion=%s".formatted(latestMicronautVersion),
+            "micronautVersion=%s".formatted(latestMicronautVersion),
             s -> s.path("gradle.properties")
           )
         );
@@ -62,7 +62,7 @@ class UpgradeMicronautGradlePropertiesVersionTest extends MicronautRewriteTest {
           spec -> spec.recipe(new UpgradeMicronautGradlePropertiesVersion("4.x")),
           properties(
             "micronautVersion=3.9.0",
-                  "micronautVersion=%s".formatted(latestMicronautVersion),
+            "micronautVersion=%s".formatted(latestMicronautVersion),
             s -> s.path("gradle.properties")
           )
         );

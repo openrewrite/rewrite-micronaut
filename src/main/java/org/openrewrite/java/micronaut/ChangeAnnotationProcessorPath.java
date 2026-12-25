@@ -41,40 +41,40 @@ import static org.openrewrite.xml.MapTagChildrenVisitor.mapTagChildren;
 public class ChangeAnnotationProcessorPath extends Recipe {
 
     @Option(displayName = "Old groupId",
-            description = "The old groupId to replace. The groupId is the first part of a plugin coordinate 'com.google.guava:guava:VERSION'. Supports glob expressions.",
-            example = "org.openrewrite.recipe")
+      description = "The old groupId to replace. The groupId is the first part of a plugin coordinate 'com.google.guava:guava:VERSION'. Supports glob expressions.",
+      example = "org.openrewrite.recipe")
     String oldGroupId;
 
     @Option(displayName = "Old artifactId",
-            description = "The old artifactId to replace. The artifactId is the second part of a plugin coordinate 'com.google.guava:guava:VERSION'. Supports glob expressions.",
-            example = "my-deprecated-annotation-processor")
+      description = "The old artifactId to replace. The artifactId is the second part of a plugin coordinate 'com.google.guava:guava:VERSION'. Supports glob expressions.",
+      example = "my-deprecated-annotation-processor")
     String oldArtifactId;
 
     @Option(displayName = "New groupId",
-            description = "The new groupId to use. Defaults to the existing group id.",
-            example = "corp.internal.openrewrite.recipe",
-            required = false)
+      description = "The new groupId to use. Defaults to the existing group id.",
+      example = "corp.internal.openrewrite.recipe",
+      required = false)
     @Nullable
     String newGroupId;
 
     @Option(displayName = "New artifactId",
-            description = "The new artifactId to use. Defaults to the existing artifact id.",
-            example = "my-new-annotation-processor",
-            required = false)
+      description = "The new artifactId to use. Defaults to the existing artifact id.",
+      example = "my-new-annotation-processor",
+      required = false)
     @Nullable
     String newArtifactId;
 
     @Option(displayName = "New version",
-            description = "An version string for the annotation processor path. Version strings that start with 'micronaut.' will be treated specially. ",
-            example = "micronaut.validation",
-            required = false)
+      description = "An version string for the annotation processor path. Version strings that start with 'micronaut.' will be treated specially. ",
+      example = "micronaut.validation",
+      required = false)
     @Nullable
     String newVersion;
 
     @Option(displayName = "Exclusions",
-            description = "A list of exclusions to apply to the annotation processor path in the format groupId:artifactId",
-            example = "io.micronaut:micronaut-inject",
-            required = false)
+      description = "A list of exclusions to apply to the annotation processor path in the format groupId:artifactId",
+      example = "io.micronaut:micronaut-inject",
+      required = false)
     @Nullable
     List<String> exclusions;
 
@@ -123,8 +123,8 @@ public class ChangeAnnotationProcessorPath extends Recipe {
                             String versionToUpdate = newVersion.startsWith("micronaut.") ? "${" + newVersion + "}" : newVersion;
                             if (!versionToUpdate.equals(path.getChildValue("version").orElse(""))) {
                                 path = changeChildTagValue(path, "version",
-                                        versionToUpdate,
-                                        ctx);
+                                  versionToUpdate,
+                                  ctx);
                             }
                         }
                         if (exclusions == null) {
@@ -141,15 +141,15 @@ public class ChangeAnnotationProcessorPath extends Recipe {
             private void maybeAddExclusionsToPath(Xml.@NonNull Tag path, @NonNull List<String> exclusionsToAdd) {
                 if (!exclusionsToAdd.isEmpty()) {
                     Xml.Tag exclusionsTag = Xml.Tag.build("\n<exclusions>\n" +
-                            MavenExclusions.buildContent(exclusionsToAdd) +
-                            "</exclusions>");
+                      MavenExclusions.buildContent(exclusionsToAdd) +
+                      "</exclusions>");
                     doAfterVisit(new AddOrUpdateChild<>(path, exclusionsTag));
                 }
             }
 
             private boolean isPathMatch(Xml.Tag path) {
                 return this.depMatcher.matches(path.getChildValue("groupId").orElse(""),
-                        path.getChildValue("artifactId").orElse(""));
+                  path.getChildValue("artifactId").orElse(""));
             }
         };
     }

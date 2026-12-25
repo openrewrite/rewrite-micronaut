@@ -57,15 +57,15 @@ public class SubclassesReturnedFromFactoriesNotInjectable extends Recipe {
     private static class FactoryBeansAreTypeVisitor extends JavaIsoVisitor<ExecutionContext> {
 
         private static final List<AnnotationMatcher> BEAN_ANNOTATION_MATCHERS = Stream.concat(
-                        Stream.of("io.micronaut.context.annotation.Context",
-                                        "io.micronaut.context.annotation.Prototype",
-                                        "io.micronaut.context.annotation.Infrastructure",
-                                        "io.micronaut.runtime.context.scope.Refreshable",
-                                        "io.micronaut.runtime.http.scope.RequestScope")
-                                .map(it -> new AnnotationMatcher("@" + it)),
-                        Stream.of("@javax.inject", "@jakarta.inject")
-                                .map(it -> new AnnotationMatcher(it + ".Singleton")))
-                .map(AnnotationMatcher.class::cast).collect(toList());
+          Stream.of("io.micronaut.context.annotation.Context",
+            "io.micronaut.context.annotation.Prototype",
+            "io.micronaut.context.annotation.Infrastructure",
+            "io.micronaut.runtime.context.scope.Refreshable",
+            "io.micronaut.runtime.http.scope.RequestScope")
+            .map(it -> new AnnotationMatcher("@" + it)),
+          Stream.of("@javax.inject", "@jakarta.inject")
+            .map(it -> new AnnotationMatcher(it + ".Singleton")))
+          .map(AnnotationMatcher.class::cast).collect(toList());
 
         private static boolean isBeanAnnotation(J.Annotation annotation) {
             return BEAN_ANNOTATION_MATCHERS.stream().anyMatch(m -> m.matches(annotation));
@@ -77,8 +77,8 @@ public class SubclassesReturnedFromFactoriesNotInjectable extends Recipe {
             J.MethodDeclaration md = getCursor().firstEnclosing(J.MethodDeclaration.class);
             Expression returnExpression = rtn.getExpression();
             if (md != null && returnExpression != null &&
-                    !(returnExpression.getType() instanceof JavaType.Primitive) &&
-                    md.getLeadingAnnotations().stream().anyMatch(FactoryBeansAreTypeVisitor::isBeanAnnotation)) {
+              !(returnExpression.getType() instanceof JavaType.Primitive) &&
+              md.getLeadingAnnotations().stream().anyMatch(FactoryBeansAreTypeVisitor::isBeanAnnotation)) {
                 Cursor methodDeclCursor = getCursor().dropParentUntil(J.MethodDeclaration.class::isInstance);
                 JavaType returnedType = returnExpression.getType();
                 if (returnedType != null) {
@@ -102,7 +102,7 @@ public class SubclassesReturnedFromFactoriesNotInjectable extends Recipe {
                 JavaType.FullyQualified methodReturnType = md.getReturnTypeExpression() != null ? TypeUtils.asFullyQualified(md.getReturnTypeExpression().getType()) : null;
                 JavaType.FullyQualified returnedTypeFqn = TypeUtils.asFullyQualified(returnedType);
                 if (returnedTypeFqn != null && methodReturnType != null &&
-                    !TypeUtils.isOfClassType(methodReturnType, returnedTypeFqn.getFullyQualifiedName())) {
+                  !TypeUtils.isOfClassType(methodReturnType, returnedTypeFqn.getFullyQualifiedName())) {
                     J.Identifier resolvedReturnType = new J.Identifier(Tree.randomId(), Space.EMPTY, Markers.EMPTY, emptyList(), returnedTypeFqn.getClassName(), returnedType, null);
                     if (returnedType instanceof JavaType.Parameterized && md.getReturnTypeExpression() instanceof J.ParameterizedType) {
                         J.ParameterizedType mdReturnTypeExpression = (J.ParameterizedType) md.getReturnTypeExpression();
@@ -113,7 +113,7 @@ public class SubclassesReturnedFromFactoriesNotInjectable extends Recipe {
                         if (declared instanceof JavaType.Parameterized) {
                             // The type arguments stay as written, so a `Qi<?>` becomes a `Kq<?>`
                             returnedType = ((JavaType.Parameterized) returnedType)
-                                    .withTypeParameters(((JavaType.Parameterized) declared).getTypeParameters());
+                              .withTypeParameters(((JavaType.Parameterized) declared).getTypeParameters());
                         }
                         mdReturnTypeExpression = mdReturnTypeExpression.withClazz(resolvedReturnType).withType(returnedType);
                         md = maybeAutoFormat(md, md.withReturnTypeExpression(mdReturnTypeExpression), md.getName(), ctx, getCursor().getParent());

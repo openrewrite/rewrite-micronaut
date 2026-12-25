@@ -30,10 +30,10 @@ class UpdateMicronautEmailTest implements RewriteTest {
     @Override
     public void defaults(RecipeSpec spec) {
         spec.parser(JavaParser.fromJavaVersion().classpathFromResources(new InMemoryExecutionContext(),
-                "micronaut-email-2.0.*",
-                "jakarta.inject-api-2.*",
-                "jakarta.mail-api-2.*",
-                "javax.mail-api-1.*"));
+          "micronaut-email-2.0.*",
+          "jakarta.inject-api-2.*",
+          "jakarta.mail-api-2.*",
+          "javax.mail-api-1.*"));
         spec.recipes(Environment.builder()
           .scanRuntimeClasspath("org.openrewrite.java.micronaut")
           .build()
@@ -42,37 +42,37 @@ class UpdateMicronautEmailTest implements RewriteTest {
 
     @Language("java")
     private final String javaxMailClass = """
-            import io.micronaut.email.EmailSender;
-            import jakarta.inject.Singleton;
-            import javax.mail.Message;
+          import io.micronaut.email.EmailSender;
+          import jakarta.inject.Singleton;
+          import javax.mail.Message;
 
-            @Singleton
-            public class CustomizedJavaMailService {
+          @Singleton
+          public class CustomizedJavaMailService {
 
-                private final EmailSender<Message, ?> emailSender;
+              private final EmailSender<Message, ?> emailSender;
 
-                public CustomizedJavaMailService(EmailSender<Message, ?> emailSender) {
-                    this.emailSender = emailSender;
-                }
-            }
-        """;
+              public CustomizedJavaMailService(EmailSender<Message, ?> emailSender) {
+                  this.emailSender = emailSender;
+              }
+          }
+      """;
 
     @Language("java")
     private final String jakartaMailClass = """
-            import io.micronaut.email.EmailSender;
-            import jakarta.inject.Singleton;
-            import jakarta.mail.Message;
+          import io.micronaut.email.EmailSender;
+          import jakarta.inject.Singleton;
+          import jakarta.mail.Message;
 
-            @Singleton
-            public class CustomizedJavaMailService {
+          @Singleton
+          public class CustomizedJavaMailService {
 
-                private final EmailSender<Message, ?> emailSender;
+              private final EmailSender<Message, ?> emailSender;
 
-                public CustomizedJavaMailService(EmailSender<Message, ?> emailSender) {
-                    this.emailSender = emailSender;
-                }
-            }
-        """;
+              public CustomizedJavaMailService(EmailSender<Message, ?> emailSender) {
+                  this.emailSender = emailSender;
+              }
+          }
+      """;
 
     @Test
     void updateJavaCode() {
