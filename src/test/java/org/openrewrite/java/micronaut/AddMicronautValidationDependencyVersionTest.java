@@ -117,7 +117,7 @@ class AddMicronautValidationDependencyVersionTest extends MicronautRewriteTest {
               repositories { mavenCentral() }
               dependencies {
                   annotationProcessor platform('io.micronaut.validation:micronaut-validation-bom:4.0.0')
-                  annotationProcessor "io.micronaut.validation:micronaut-validation-processor"
+                  annotationProcessor 'io.micronaut.validation:micronaut-validation-processor'
               }
               """
           ));
