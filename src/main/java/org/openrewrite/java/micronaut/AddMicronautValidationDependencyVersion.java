@@ -137,7 +137,7 @@ public class AddMicronautValidationDependencyVersion extends ScanningRecipe<Set<
     private static Set<String> versionsIn(GradleProject project) {
         Set<String> versions = new TreeSet<>();
         for (GradleDependencyConfiguration configuration : project.getConfigurations()) {
-            for (ResolvedDependency dependency : configuration.getDirectResolvedShallow()) {
+            for (ResolvedDependency dependency : configuration.getDirectResolved()) {
                 if (GROUP.equals(dependency.getGroupId()) && dependency.getVersion().startsWith("4.")) {
                     versions.add(dependency.getVersion());
                 }
@@ -171,7 +171,7 @@ public class AddMicronautValidationDependencyVersion extends ScanningRecipe<Set<
     private static boolean isManaged(GradleProject project, GradleDependencyConfiguration configuration,
                                      String artifact, ExecutionContext ctx) {
         if (configuration.isCanBeResolved()) {
-            for (ResolvedDependency dependency : configuration.getDirectResolvedShallow()) {
+            for (ResolvedDependency dependency : configuration.getDirectResolved()) {
                 if (GROUP.equals(dependency.getGroupId()) && artifact.equals(dependency.getArtifactId()) &&
                     !dependency.getVersion().isEmpty()) {
                     return true;
